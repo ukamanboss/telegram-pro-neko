@@ -22,7 +22,7 @@
     <string name="AddToSavedMessages">Mensagens salvas</string>
     <string name="CreateMention">Criar menção</string>
     <string name="Prpr">Perópero</string>
-    <string name="Telegram ProRunning">Telegram Pro está funcionando</string>
+    <string name="NekogramRunning">Telegram Pro está funcionando</string>
     <string name="EventType">Ícones do menu lateral</string>
     <string name="DependsOnDate">Seguindo o calendário</string>
     <string name="Christmas">Natal</string>
@@ -114,7 +114,7 @@
     <string name="RegistrationDateNewer">Mais recente que %s</string>
     <string name="RegistrationDateOlder">Mais antigo do que %s</string>
     <string name="RegistrationDateApproximately">Aproximadamente %s</string>
-    <string name="UpdateTelegram Pro">Atualizar Telegram Pro</string>
+    <string name="UpdateNekogram">Atualizar Telegram Pro</string>
     <string name="TranslationTarget">Idioma de destino</string>
     <string name="TranslationTargetApp">Seguir app</string>
     <string name="Translator">Tradutor</string>
@@ -141,8 +141,8 @@
     <string name="MutualContact">Contato mútuo</string>
     <string name="MutualContactDescription">Este contato é um contato mútuo.</string>
     <string name="InviteTextNeko">Estou a usar o Telegram Pro para conversar. Junta-te a mim! Faz o Download aqui: %1$s</string>
-    <string name="ShareTelegram Pro">Compartilhar Telegram Pro...</string>
-    <string name="Telegram ProVersion">Telegram Pro %1$s\nBaseado no Telegram %2$s\nProjetado por %3$s</string>
+    <string name="ShareNekogram">Compartilhar Telegram Pro...</string>
+    <string name="NekogramVersion">Telegram Pro %1$s\nBaseado no Telegram %2$s\nProjetado por %3$s</string>
     <string name="UpdateInstalling">Instalando atualização...</string>
     <string name="UpdateInstallingNotification">Uma notificação será exibida quando a atualização for concluída.</string>
     <string name="UpdateInstallingRelaunch">O app irá reiniciar quando a atualização for concluída.</string>

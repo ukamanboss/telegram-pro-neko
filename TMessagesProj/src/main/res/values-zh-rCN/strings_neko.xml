@@ -22,7 +22,7 @@
     <string name="AddToSavedMessages">保存消息</string>
     <string name="CreateMention">创建\@</string>
     <string name="Prpr">ペロペロ</string>
-    <string name="Telegram ProRunning">猫猫奔跑中</string>
+    <string name="NekogramRunning">猫猫奔跑中</string>
     <string name="EventType">抽屉图标集</string>
     <string name="DependsOnDate">基于日期</string>
     <string name="Christmas">圣诞节</string>
@@ -115,7 +115,7 @@
     <string name="RegistrationDateNewer">晚于 %s</string>
     <string name="RegistrationDateOlder">早于 %s</string>
     <string name="RegistrationDateApproximately">大约 %s</string>
-    <string name="UpdateTelegram Pro">更新 Telegram Pro</string>
+    <string name="UpdateNekogram">更新 Telegram Pro</string>
     <string name="TranslationTarget">目标语言</string>
     <string name="TranslationTargetApp">跟随应用</string>
     <string name="Translator">翻译</string>
@@ -142,8 +142,8 @@
     <string name="MutualContact">双向联系人</string>
     <string name="MutualContactDescription">此联系人是一个双向联系人。</string>
     <string name="InviteTextNeko">嗨，我在使用 Telegram Pro 聊天。加入我们吧！从这里下载：%1$s</string>
-    <string name="ShareTelegram Pro">分享 Telegram Pro...</string>
-    <string name="Telegram ProVersion">Telegram Pro %1$s\n基于 Telegram %2$s\n由 %3$s 设计</string>
+    <string name="ShareNekogram">分享 Telegram Pro...</string>
+    <string name="NekogramVersion">Telegram Pro %1$s\n基于 Telegram %2$s\n由 %3$s 设计</string>
     <string name="UpdateInstalling">正在安装更新...</string>
     <string name="UpdateInstallingNotification">更新完成后，将显示一个通知。</string>
     <string name="UpdateInstallingRelaunch">更新完成后，应用将重新启动。</string>

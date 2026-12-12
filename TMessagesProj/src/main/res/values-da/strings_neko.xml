@@ -16,7 +16,7 @@
     <string name="AddToSavedMessages">Gem besked</string>
     <string name="CreateMention">Opret Omtale</string>
     <string name="Prpr">Peropero</string>
-    <string name="Telegram ProRunning">Telegram Pro kører</string>
+    <string name="NekogramRunning">Telegram Pro kører</string>
     <string name="EventType">Sidebar ikon sæt</string>
     <string name="DependsOnDate">Afhænger af dato</string>
     <string name="Christmas">Jul</string>
@@ -103,7 +103,7 @@
     <string name="SelectBetween">Vælg mellem</string>
     <string name="StickerSavedHint">Klistermærke gemt i galleri</string>
     <string name="RegistrationDate">Registreringsdato</string>
-    <string name="UpdateTelegram Pro">Opdater Telegram Pro</string>
+    <string name="UpdateNekogram">Opdater Telegram Pro</string>
     <string name="TranslationTarget">Målsprog</string>
     <string name="TranslationTargetApp">Følg app</string>
     <string name="Translator">Oversætter</string>
@@ -129,8 +129,8 @@
     <string name="MutualContact">Gensidig kontakt</string>
     <string name="MutualContactDescription">Denne kontakt er en gensidig kontakt.</string>
     <string name="InviteTextNeko">Hej, jeg bruger Telegram Pro til at chatte med. Tilmeld dig mig! Download det her: %1$s</string>
-    <string name="ShareTelegram Pro">Del Telegram Pro...</string>
-    <string name="Telegram ProVersion">Telegram Pro %1$s\nBaseret på Telegram %2$s\nDesignet af %3$s</string>
+    <string name="ShareNekogram">Del Telegram Pro...</string>
+    <string name="NekogramVersion">Telegram Pro %1$s\nBaseret på Telegram %2$s\nDesignet af %3$s</string>
     <string name="UpdateInstalling">Installerer opdatering...</string>
     <string name="UpdateInstallingNotification">En meddelelse vil blive vist, når opdateringen er færdig.</string>
     <string name="UpdateInstallingRelaunch">Telegram Pro vil genstarte, når opdateringen er færdig.</string>

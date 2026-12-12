@@ -22,7 +22,7 @@
     <string name="AddToSavedMessages">[保存用メッセージ] に追加</string>
     <string name="CreateMention">メンションを作成</string>
     <string name="Prpr">ペロペロ</string>
-    <string name="Telegram ProRunning">Telegram Proは実行中です</string>
+    <string name="NekogramRunning">Telegram Proは実行中です</string>
     <string name="EventType">サイドバーアイコンの設定</string>
     <string name="DependsOnDate">日付に応じて変更</string>
     <string name="Christmas">クリスマス</string>
@@ -116,7 +116,7 @@
     <string name="RegistrationDateNewer">%sより新しい</string>
     <string name="RegistrationDateOlder">%sより古い</string>
     <string name="RegistrationDateApproximately">約%s</string>
-    <string name="UpdateTelegram Pro">Telegram Proを更新</string>
+    <string name="UpdateNekogram">Telegram Proを更新</string>
     <string name="TranslationTarget">翻訳先の言語</string>
     <string name="TranslationTargetApp">自動</string>
     <string name="Translator">翻訳ツール</string>
@@ -143,8 +143,8 @@
     <string name="MutualContact">お互いの連絡先</string>
     <string name="MutualContactDescription">この連絡先は相互に交換されています。</string>
     <string name="InviteTextNeko">こんにちは！Telegram Proを使ってチャットをしています。参加してください！ダウンロードはこちらから: %1$s</string>
-    <string name="ShareTelegram Pro">Telegram Proを共有...</string>
-    <string name="Telegram ProVersion">Telegram Pro %1$s\n Telegram Proのベースになったバージョン: Telegram %2$s\n デザイン: %3$s\n日本語訳: りお (Telegram: @RioLovee)</string>
+    <string name="ShareNekogram">Telegram Proを共有...</string>
+    <string name="NekogramVersion">Telegram Pro %1$s\n Telegram Proのベースになったバージョン: Telegram %2$s\n デザイン: %3$s\n日本語訳: りお (Telegram: @RioLovee)</string>
     <string name="UpdateInstalling">更新をインストールしています…</string>
     <string name="UpdateInstallingNotification">更新が完了すると通知が表示されます。</string>
     <string name="UpdateInstallingRelaunch">更新が完了するとアプリが再起動します。</string>

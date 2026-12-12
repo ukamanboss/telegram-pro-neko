@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="Telegram Pro" translatable="false">Telegram Pro</string>
-    <string name="Telegram ProBeta" translatable="false">Telegram Pro Beta</string>
+    <string name="Nekogram" translatable="false">Telegram Pro</string>
+    <string name="NekogramBeta" translatable="false">Telegram Pro Beta</string>
     <string name="NekoSettings">Pro Settings</string>
     <string name="PreferIPv6">Prefer connecting through IPv6</string>
     <string name="MessageMenu">Message menu</string>
@@ -24,7 +24,7 @@
     <string name="AddToSavedMessages">Save Message</string>
     <string name="CreateMention">Create Mention</string>
     <string name="Prpr">Peropero</string>
-    <string name="Telegram ProRunning">Telegram Pro is running</string>
+    <string name="NekogramRunning">Telegram Pro is running</string>
     <string name="EventType">Sidebar icon set</string>
     <string name="DependsOnDate">Depends on date</string>
     <string name="Christmas">Christmas</string>
@@ -118,7 +118,7 @@
     <string name="RegistrationDateNewer">Newer than %s</string>
     <string name="RegistrationDateOlder">Older than %s</string>
     <string name="RegistrationDateApproximately">Approximately %s</string>
-    <string name="UpdateTelegram Pro">Update Telegram Pro</string>
+    <string name="UpdateNekogram">Update Telegram Pro</string>
     <string name="TranslationTarget">Target language</string>
     <string name="TranslationTargetApp">Follow app</string>
     <string name="Translator">Translator</string>
@@ -145,8 +145,8 @@
     <string name="MutualContact">Mutual contact</string>
     <string name="MutualContactDescription">This contact is a mutual contact.</string>
     <string name="InviteTextNeko">Hey, I\'m using Telegram Pro to chat. Join me! Download it here: %1$s</string>
-    <string name="ShareTelegram Pro">Share Telegram Pro...</string>
-    <string name="Telegram ProVersion">Telegram Pro %1$s\nBased on Telegram %2$s</string>
+    <string name="ShareNekogram">Share Telegram Pro...</string>
+    <string name="NekogramVersion">Telegram Pro %1$s\nBased on Telegram %2$s</string>
     <string name="UpdateInstalling">Installing update...</string>
     <string name="UpdateInstallingNotification">A notification will be shown when the update completes.</string>
     <string name="UpdateInstallingRelaunch">The app will relaunch when the update completes.</string>

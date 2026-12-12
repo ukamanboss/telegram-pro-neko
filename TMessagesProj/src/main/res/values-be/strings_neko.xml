@@ -22,7 +22,7 @@
     <string name="AddToSavedMessages">Захаваць паведамленне</string>
     <string name="CreateMention">Стварыць згадванне</string>
     <string name="Prpr">Peropero</string>
-    <string name="Telegram ProRunning">Telegram Pro запушчаны</string>
+    <string name="NekogramRunning">Telegram Pro запушчаны</string>
     <string name="EventType">Іконкі бакавога меню</string>
     <string name="DependsOnDate">Залежыць ад даты</string>
     <string name="Christmas">Каляды</string>
@@ -114,7 +114,7 @@
     <string name="RegistrationDateNewer">Навейшы за %s</string>
     <string name="RegistrationDateOlder">Старэй за %s</string>
     <string name="RegistrationDateApproximately">Прыблізна %s</string>
-    <string name="UpdateTelegram Pro">Абнавіць Telegram Pro</string>
+    <string name="UpdateNekogram">Абнавіць Telegram Pro</string>
     <string name="TranslationTarget">Мова перакладу</string>
     <string name="TranslationTargetApp">Як у праграме</string>
     <string name="Translator">Перакладчык</string>
@@ -141,8 +141,8 @@
     <string name="MutualContact">Агульны кантакт</string>
     <string name="MutualContactDescription">Гэты кантакт з\'яўляецца агульным кантактам</string>
     <string name="InviteTextNeko">Прывітанне, я выкарыстоўваю Telegram Pro для размоў. Яднайся да мяне! Спампаваць Яго можна тут: %1$s</string>
-    <string name="ShareTelegram Pro">Падзяліцца Telegram Pro...</string>
-    <string name="Telegram ProVersion">Telegram Pro %1$s\nЗаснована на Telegram
+    <string name="ShareNekogram">Падзяліцца Telegram Pro...</string>
+    <string name="NekogramVersion">Telegram Pro %1$s\nЗаснована на Telegram
 %2$s\nРаспрацавана %3$s</string>
     <string name="UpdateInstalling">Устаноўка абнаўлення...</string>
     <string name="UpdateInstallingNotification">Пасля ўстаноўкі абнаўлення з\'явіцца паведамленне.</string>

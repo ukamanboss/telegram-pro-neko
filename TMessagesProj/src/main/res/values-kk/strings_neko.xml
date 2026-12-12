@@ -22,7 +22,7 @@
     <string name="AddToSavedMessages">Хатты сақтау</string>
     <string name="CreateMention">Ескертпе жасау</string>
     <string name="Prpr">Peropero</string>
-    <string name="Telegram ProRunning">Telegram Pro қосылулы</string>
+    <string name="NekogramRunning">Telegram Pro қосылулы</string>
     <string name="EventType">Қапталдағы белгіш мәзірі</string>
     <string name="DependsOnDate">Күніне байланысты</string>
     <string name="Christmas">Жаңа жыл</string>
@@ -114,7 +114,7 @@
     <string name="RegistrationDateNewer">%s жаңарақ</string>
     <string name="RegistrationDateOlder">%s асқан</string>
     <string name="RegistrationDateApproximately">Шамамен %s</string>
-    <string name="UpdateTelegram Pro">Telegram Pro - ды жаңарту</string>
+    <string name="UpdateNekogram">Telegram Pro - ды жаңарту</string>
     <string name="TranslationTarget">Мақсатты тіл</string>
     <string name="TranslationTargetApp">Қолданба тілі</string>
     <string name="Translator">Аудармашы</string>
@@ -140,8 +140,8 @@
     <string name="MutualContact">Өзара байланыс</string>
     <string name="MutualContactDescription">Бұл байланыс өзара байланыс болып табылады.</string>
     <string name="InviteTextNeko">Сәлем, мен чаттасу үшін Telegram Pro пайдаланып жатырмын. Маған қосылыңыз! Оны мына жерден жүктеп алыңыз: %1$s</string>
-    <string name="ShareTelegram Pro">Telegram Pro-ды бөлісіңіз...</string>
-    <string name="Telegram ProVersion">Telegram Pro %1$s\n Telegram негізінде %2$s\n %3$s жасаған</string>
+    <string name="ShareNekogram">Telegram Pro-ды бөлісіңіз...</string>
+    <string name="NekogramVersion">Telegram Pro %1$s\n Telegram негізінде %2$s\n %3$s жасаған</string>
     <string name="UpdateInstalling">Обновление жасап ватырқ...</string>
     <string name="UpdateInstallingNotification">Обновление жасап ватырқ...</string>
     <string name="UpdateInstallingRelaunch">Жаңарту аяқталған кезде қолданба қайта іске қосылады.</string>

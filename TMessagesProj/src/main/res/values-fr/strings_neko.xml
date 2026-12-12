@@ -22,7 +22,7 @@
     <string name="AddToSavedMessages">Sauvegarder le message</string>
     <string name="CreateMention">Créer une mention</string>
     <string name="Prpr">Peropero</string>
-    <string name="Telegram ProRunning">Telegram Pro est en cours d\'exécution</string>
+    <string name="NekogramRunning">Telegram Pro est en cours d\'exécution</string>
     <string name="EventType">Icônes de la barre latérale</string>
     <string name="DependsOnDate">Selon la date</string>
     <string name="Christmas">Noël</string>
@@ -114,7 +114,7 @@
     <string name="RegistrationDateNewer">Plus récent que %s</string>
     <string name="RegistrationDateOlder">Plus ancien que %s</string>
     <string name="RegistrationDateApproximately">Environ %s</string>
-    <string name="UpdateTelegram Pro">Mettre à jour Telegram Pro</string>
+    <string name="UpdateNekogram">Mettre à jour Telegram Pro</string>
     <string name="TranslationTarget">Langue cible</string>
     <string name="TranslationTargetApp">Comme l\'application</string>
     <string name="Translator">Traducteur</string>
@@ -141,8 +141,8 @@
     <string name="MutualContact">Contact commun</string>
     <string name="MutualContactDescription">Ce contact est un contact commun.</string>
     <string name="InviteTextNeko">Hey, j\'utilise Telegram Pro pour échanger. Rejoignez-moi ! Téléchargez le ici : %1$s</string>
-    <string name="ShareTelegram Pro">Partager Telegram Pro...</string>
-    <string name="Telegram ProVersion">Telegram Pro %1$s\nBasé sur Telegram %2$s\nConçu par %3$s</string>
+    <string name="ShareNekogram">Partager Telegram Pro...</string>
+    <string name="NekogramVersion">Telegram Pro %1$s\nBasé sur Telegram %2$s\nConçu par %3$s</string>
     <string name="UpdateInstalling">Installation de la mise à jour...</string>
     <string name="UpdateInstallingNotification">Une notification s\'affichera une fois la mise à jour terminée.</string>
     <string name="UpdateInstallingRelaunch">L\'application se relancera une fois la mise à jour terminée.</string>

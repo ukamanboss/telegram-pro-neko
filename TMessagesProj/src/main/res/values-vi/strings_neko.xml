@@ -22,7 +22,7 @@
     <string name="AddToSavedMessages">Lưu tin nhắn</string>
     <string name="CreateMention">Tạo đề cập đến</string>
     <string name="Prpr">Biểu cảm dễ thương</string>
-    <string name="Telegram ProRunning">Telegram Pro đang chạy</string>
+    <string name="NekogramRunning">Telegram Pro đang chạy</string>
     <string name="EventType">Bộ biểu tượng thanh bên</string>
     <string name="DependsOnDate">Phụ thuộc từng ngày</string>
     <string name="Christmas">Giáng sinh</string>
@@ -114,7 +114,7 @@
     <string name="RegistrationDateNewer">Mới hơn %s</string>
     <string name="RegistrationDateOlder">Cũ hơn %s</string>
     <string name="RegistrationDateApproximately">Khoảng %s</string>
-    <string name="UpdateTelegram Pro">Cập nhật Telegram Pro</string>
+    <string name="UpdateNekogram">Cập nhật Telegram Pro</string>
     <string name="TranslationTarget">Ngôn ngữ chỉ định</string>
     <string name="TranslationTargetApp">Dựa theo ứng dụng</string>
     <string name="Translator">Công cụ dịch</string>
@@ -141,8 +141,8 @@
     <string name="MutualContact">Liên hệ lẫn nhau</string>
     <string name="MutualContactDescription">Liên hệ này là liên hệ lẫn nhau.</string>
     <string name="InviteTextNeko">Này, tôi đang dùng Telegram Pro để trò chuyện. Tham gia cùng tôi! Tải xuống tại đây: %1$s</string>
-    <string name="ShareTelegram Pro">Chia sẻ Telegram Pro...</string>
-    <string name="Telegram ProVersion">Telegram Pro %1$s\nDựa trên Telegram%2$s\n Được thiết kế bởi %3$s</string>
+    <string name="ShareNekogram">Chia sẻ Telegram Pro...</string>
+    <string name="NekogramVersion">Telegram Pro %1$s\nDựa trên Telegram%2$s\n Được thiết kế bởi %3$s</string>
     <string name="UpdateInstalling">Đang cài đặt bản cập nhật...</string>
     <string name="UpdateInstallingNotification">Một thông báo sẽ được hiển thị khi bản cập nhật hoàn tất.</string>
     <string name="UpdateInstallingRelaunch">Ứng dụng sẽ khởi chạy lại khi cập nhật hoàn tất.</string>

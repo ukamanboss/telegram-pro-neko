@@ -15,7 +15,7 @@
     <string name="AddToSavedMessages">Saglabāt ziņojumu</string>
     <string name="CreateMention">Izveidot pieminēšanu</string>
     <string name="Prpr">Peropero</string>
-    <string name="Telegram ProRunning">Telegram Pro darbojas</string>
+    <string name="NekogramRunning">Telegram Pro darbojas</string>
     <string name="EventType">Sānu joslas ikonu komplekts</string>
     <string name="DependsOnDate">Atkarībā no datuma</string>
     <string name="Christmas">Ziemassvētki</string>
@@ -107,7 +107,7 @@
     <string name="RegistrationDateNewer">Jaunāks nekā %s</string>
     <string name="RegistrationDateOlder">Vecāks par %s</string>
     <string name="RegistrationDateApproximately">Aptuveni %s</string>
-    <string name="UpdateTelegram Pro">Telegram Promas atjaunināšana</string>
+    <string name="UpdateNekogram">Telegram Promas atjaunināšana</string>
     <string name="TranslationTarget">Mērķa valoda</string>
     <string name="TranslationTargetApp">Sekojiet lietotnei</string>
     <string name="Translator">Tulkotājs</string>
@@ -133,8 +133,8 @@
     <string name="MutualContact">Savstarpējs kontakts</string>
     <string name="MutualContactDescription">Šis kontakts ir savstarpējs kontakts.</string>
     <string name="InviteTextNeko">Hei, es izmantoju Telegram Pro, lai tērzētu. Pievienojies man! Lejupielādējiet to šeit: %1$s</string>
-    <string name="ShareTelegram Pro">Kopīgojiet Telegram Pro...</string>
-    <string name="Telegram ProVersion">Telegram Pro %1$s\nPamatojoties uz Telegram %2$s\n\n Izstrādāts %3$s</string>
+    <string name="ShareNekogram">Kopīgojiet Telegram Pro...</string>
+    <string name="NekogramVersion">Telegram Pro %1$s\nPamatojoties uz Telegram %2$s\n\n Izstrādāts %3$s</string>
     <string name="UpdateInstalling">Atjauninājumu instalēšana...</string>
     <string name="UpdateInstallingNotification">Pēc atjaunināšanas pabeigšanas tiks parādīts paziņojums.</string>
     <string name="UpdateInstallingRelaunch">Pēc atjaunināšanas pabeigšanas lietotne tiks palaista no jauna.</string>

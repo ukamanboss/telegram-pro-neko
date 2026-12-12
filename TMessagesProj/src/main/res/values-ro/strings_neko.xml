@@ -22,7 +22,7 @@
     <string name="AddToSavedMessages">Salvează mesaj</string>
     <string name="CreateMention">Creează mențiune</string>
     <string name="Prpr">Peropero</string>
-    <string name="Telegram ProRunning">Telegram Pro rulează</string>
+    <string name="NekogramRunning">Telegram Pro rulează</string>
     <string name="EventType">Set pictograme bară laterală</string>
     <string name="DependsOnDate">În funcție de dată</string>
     <string name="Christmas">Crăciun</string>
@@ -114,7 +114,7 @@
     <string name="RegistrationDateNewer">Mai nou decât %s</string>
     <string name="RegistrationDateOlder">Mai vechi decât %s</string>
     <string name="RegistrationDateApproximately">Aproximativ %s</string>
-    <string name="UpdateTelegram Pro">Actualizați Telegram Pro</string>
+    <string name="UpdateNekogram">Actualizați Telegram Pro</string>
     <string name="TranslationTarget">Limbă țintă</string>
     <string name="TranslationTargetApp">Urmăriți aplicația</string>
     <string name="Translator">Traducător</string>
@@ -141,8 +141,8 @@
     <string name="MutualContact">Contacte în comun</string>
     <string name="MutualContactDescription">Acest contact este un contact comun.</string>
     <string name="InviteTextNeko">Salut, folosesc Telegram Pro pentru a vorbi. Alăturați-vă nouă! Descarcă aici: %1$s</string>
-    <string name="ShareTelegram Pro">Distribuie Telegram Pro...</string>
-    <string name="Telegram ProVersion">Telegram Pro %1$s\nBazat pe Telegram %2$s\nProiectat de %3$s</string>
+    <string name="ShareNekogram">Distribuie Telegram Pro...</string>
+    <string name="NekogramVersion">Telegram Pro %1$s\nBazat pe Telegram %2$s\nProiectat de %3$s</string>
     <string name="UpdateInstalling">Se instalează actualizarea...</string>
     <string name="UpdateInstallingNotification">O notificare va fi afișată când actualizarea este finalizată.</string>
     <string name="UpdateInstallingRelaunch">Aplicația se va relansa când actualizarea este finalizată.</string>

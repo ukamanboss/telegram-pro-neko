@@ -22,7 +22,7 @@
     <string name="AddToSavedMessages">Зберегти повідомлення</string>
     <string name="CreateMention">Vytvořit zmínku</string>
     <string name="Prpr">Peropero</string>
-    <string name="Telegram ProRunning">Telegram Pro běží</string>
+    <string name="NekogramRunning">Telegram Pro běží</string>
     <string name="EventType">Sada ikon postranního panelu</string>
     <string name="DependsOnDate">Záleží na datu</string>
     <string name="Christmas">Vánoce</string>
@@ -114,7 +114,7 @@
     <string name="RegistrationDateNewer">Novější než %s</string>
     <string name="RegistrationDateOlder">Novější než %s</string>
     <string name="RegistrationDateApproximately">Přibližně %s</string>
-    <string name="UpdateTelegram Pro">Оновити некограм</string>
+    <string name="UpdateNekogram">Оновити некограм</string>
     <string name="TranslationTarget">Цільова мова</string>
     <string name="TranslationTargetApp">Підписатись на програму</string>
     <string name="Translator">Перекладач</string>
@@ -140,8 +140,8 @@
     <string name="MutualContact">Vzájemný kontakt</string>
     <string name="MutualContactDescription">Tento kontakt je vzájemný.</string>
     <string name="InviteTextNeko">TextPozvánkyNeko</string>
-    <string name="ShareTelegram Pro">PodílNekoGram...</string>
-    <string name="Telegram ProVersion">VerzeTelegram Pro</string>
+    <string name="ShareNekogram">PodílNekoGram...</string>
+    <string name="NekogramVersion">VerzeTelegram Pro</string>
     <string name="UpdateInstalling">InstalaceAktualizace</string>
     <string name="UpdateInstallingNotification">UpozorněníNaInstalaciAktualizace</string>
     <string name="UpdateInstallingRelaunch">AktualizaceInstalaceZnovuSpustit.</string>

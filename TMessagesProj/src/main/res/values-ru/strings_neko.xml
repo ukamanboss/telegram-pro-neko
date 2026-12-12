@@ -22,7 +22,7 @@
     <string name="AddToSavedMessages">В избранное</string>
     <string name="CreateMention">Создать упоминание</string>
     <string name="Prpr">Peropero</string>
-    <string name="Telegram ProRunning">Telegram Pro запущен</string>
+    <string name="NekogramRunning">Telegram Pro запущен</string>
     <string name="EventType">Иконки бокового меню</string>
     <string name="DependsOnDate">Зависит от даты</string>
     <string name="Christmas">Рождество</string>
@@ -115,7 +115,7 @@
     <string name="RegistrationDateNewer">Новее %s</string>
     <string name="RegistrationDateOlder">Старше %s</string>
     <string name="RegistrationDateApproximately">Приблизительно %s</string>
-    <string name="UpdateTelegram Pro">Обновить Telegram Pro</string>
+    <string name="UpdateNekogram">Обновить Telegram Pro</string>
     <string name="TranslationTarget">Целевой язык</string>
     <string name="TranslationTargetApp">Язык приложения</string>
     <string name="Translator">Переводчик</string>
@@ -142,8 +142,8 @@
     <string name="MutualContact">Общий контакт</string>
     <string name="MutualContactDescription">Этот контакт является общим.</string>
     <string name="InviteTextNeko">Привет, я использую Telegram Pro для переписки. Присоединяйся! Скачать его можно здесь: %1$s</string>
-    <string name="ShareTelegram Pro">Поделиться Telegram Pro...</string>
-    <string name="Telegram ProVersion">Telegram Pro %1$s\nНа основе Telegram %2$s\nДизайн %3$s</string>
+    <string name="ShareNekogram">Поделиться Telegram Pro...</string>
+    <string name="NekogramVersion">Telegram Pro %1$s\nНа основе Telegram %2$s\nДизайн %3$s</string>
     <string name="UpdateInstalling">Установка обновления...</string>
     <string name="UpdateInstallingNotification">После завершения обновления появится уведомление.</string>
     <string name="UpdateInstallingRelaunch">Когда обновление завершится, приложение будет перезапущено.</string>

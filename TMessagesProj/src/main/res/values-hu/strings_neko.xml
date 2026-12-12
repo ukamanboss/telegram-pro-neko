@@ -22,7 +22,7 @@
     <string name="AddToSavedMessages">Üzenet mentése</string>
     <string name="CreateMention">Említés Létrehozása</string>
     <string name="Prpr">Nyalifali</string>
-    <string name="Telegram ProRunning">Telegram Pro fut</string>
+    <string name="NekogramRunning">Telegram Pro fut</string>
     <string name="EventType">Oldalsáv ikonkészlet</string>
     <string name="DependsOnDate">Dátumtól függ</string>
     <string name="Christmas">Karácsony</string>
@@ -114,7 +114,7 @@
     <string name="RegistrationDateNewer">Újabb, mint %s</string>
     <string name="RegistrationDateOlder">Régebbi, mint %s</string>
     <string name="RegistrationDateApproximately">Körülbelül %s</string>
-    <string name="UpdateTelegram Pro">Telegram Pro frissítése</string>
+    <string name="UpdateNekogram">Telegram Pro frissítése</string>
     <string name="TranslationTarget">Célnyelv</string>
     <string name="TranslationTargetApp">Alkalmazás követése</string>
     <string name="Translator">Fordító</string>
@@ -141,8 +141,8 @@
     <string name="MutualContact">Közös kapcsolat</string>
     <string name="MutualContactDescription">Ez a kapcsolat egy közös ismerős.</string>
     <string name="InviteTextNeko">Szia! A Telegram Proot használom a csevegéshez. Csatlakozz hozzám! Letölthető itt: %1$s</string>
-    <string name="ShareTelegram Pro">Telegram Pro megosztása...</string>
-    <string name="Telegram ProVersion">Telegram Pro %1$s\na Telegram-on alapul %2$s\nTervezte %3$s</string>
+    <string name="ShareNekogram">Telegram Pro megosztása...</string>
+    <string name="NekogramVersion">Telegram Pro %1$s\na Telegram-on alapul %2$s\nTervezte %3$s</string>
     <string name="UpdateInstalling">Frissítés telepítése...</string>
     <string name="UpdateInstallingNotification">A frissítés befejezésekor értesítés jelenik meg.</string>
     <string name="UpdateInstallingRelaunch">Az alkalmazás újraindul, a frissítés befejeződésekor.</string>

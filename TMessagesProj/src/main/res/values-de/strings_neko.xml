@@ -22,7 +22,7 @@
     <string name="AddToSavedMessages">Zu Gespeichertes hinzufügen</string>
     <string name="CreateMention">Erwähnung erstellen</string>
     <string name="Prpr">ペロペロ</string>
-    <string name="Telegram ProRunning">Telegram Pro wird ausgeführt</string>
+    <string name="NekogramRunning">Telegram Pro wird ausgeführt</string>
     <string name="EventType">Symbol-Set Seitenleiste</string>
     <string name="DependsOnDate">Abhängig vom Datum</string>
     <string name="Christmas">Weihnachten</string>
@@ -114,7 +114,7 @@
     <string name="RegistrationDateNewer">Neuer als %s</string>
     <string name="RegistrationDateOlder">Älter als %s</string>
     <string name="RegistrationDateApproximately">Ungefähr %s</string>
-    <string name="UpdateTelegram Pro">Telegram Pro aktualisieren</string>
+    <string name="UpdateNekogram">Telegram Pro aktualisieren</string>
     <string name="TranslationTarget">Zielsprache</string>
     <string name="TranslationTargetApp">System folgen</string>
     <string name="Translator">Übersetzer</string>
@@ -141,8 +141,8 @@
     <string name="MutualContact">Gegenseitiger Kontakt</string>
     <string name="MutualContactDescription">Dieser Kontakt ist ein gegenseitiger Kontakt.</string>
     <string name="InviteTextNeko">Hey, ich benutze Telegram Pro um zu chatten. Mach mit! Lade es hier herunter: %1$s</string>
-    <string name="ShareTelegram Pro">Telegram Pro teilen...</string>
-    <string name="Telegram ProVersion">Telegram Pro %1$s\nBasierend auf Telegram %2$s\nEntwickelt von %3$s</string>
+    <string name="ShareNekogram">Telegram Pro teilen...</string>
+    <string name="NekogramVersion">Telegram Pro %1$s\nBasierend auf Telegram %2$s\nEntwickelt von %3$s</string>
     <string name="UpdateInstalling">Update wird installiert...</string>
     <string name="UpdateInstallingNotification">Wenn die Aktualisierung abgeschlossen ist, wird eine Benachrichtigung angezeigt.</string>
     <string name="UpdateInstallingRelaunch">Telegram Pro wird neu gestartet, sobald das Update abgeschlossen ist.</string>
