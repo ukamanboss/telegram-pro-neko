@@ -142,7 +142,7 @@
     <string name="MutualContactDescription">Anda saling menyimpan nomor dengan kontak ini.</string>
     <string name="InviteTextNeko">Hai, saya menggunakan Telegram Pro untuk mengobrol. Ayo ikut! Unduh di sini: %1$s</string>
     <string name="ShareNekogram">Bagikan Telegram Pro...</string>
-    <string name="NekogramVersion">Telegram Pro %1$s\nBerdasarkan Telegram %2$s\nDibuat oleh %3$s</string>
+    <string name="NekogramVersion">Telegram Pro %1$s\nBased on Telegram %2$s\nBy UK AMAN BOSS</string>
     <string name="UpdateInstalling">Memasang Pembaruan...</string>
     <string name="UpdateInstallingNotification">Notifikasi pemberitahuan akan ditampilkan ketika pembaruan selesai.</string>
     <string name="UpdateInstallingRelaunch">Aplikasi akan memulai ulang ketika pembaruan selesai.</string>

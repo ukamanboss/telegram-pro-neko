@@ -48,6 +48,7 @@ public class NekoSettingsActivity extends BaseNekoSettingsActivity {
 
     private final int generalRow = rowId++;
     private final int appearanceRow = rowId++;
+    private final int animPresetRow = rowId++;
     private final int chatRow = rowId++;
     private final int passcodeRow = rowId++;
     private final int experimentRow = rowId++;
@@ -160,6 +161,10 @@ public class NekoSettingsActivity extends BaseNekoSettingsActivity {
 
         items.add(UItem.asButton(generalRow, R.drawable.msg_media, LocaleController.getString(R.string.General)).slug("general"));
         items.add(UItem.asButton(appearanceRow, R.drawable.msg_theme, LocaleController.getString(R.string.ChangeChannelNameColor2)).slug("appearance"));
+        String[] _animModes = new String[]{"Low-End (Lag-Free)", "Mid-Range (Balanced)", "High-End (Liquid Glass)"};
+        int _curAnim = org.telegram.messenger.LiteMode.getTgProAnimMode();
+        if (_curAnim < 0 || _curAnim > 2) _curAnim = 2;
+        items.add(UItem.asButton(animPresetRow, R.drawable.msg_fave, "Device Animation Mode", _animModes[_curAnim]).slug("anim_preset"));
         items.add(UItem.asButton(chatRow, R.drawable.msg_discussion, LocaleController.getString(R.string.Chat)).slug("chat"));
         if (!PasscodeHelper.isSettingsHidden()) {
             items.add(UItem.asButton(passcodeRow, R.drawable.msg_secret, LocaleController.getString(R.string.PasscodeNeko)).slug("passcode"));
@@ -170,22 +175,8 @@ public class NekoSettingsActivity extends BaseNekoSettingsActivity {
         }
         items.add(UItem.asShadow(null));
 
-        items.add(UItem.asButton(channelRow, R.drawable.msg_channel, LocaleController.getString(R.string.OfficialChannel), "@" + LocaleController.getString(R.string.OfficialChannelUsername)).slug("channel"));
-        items.add(UItem.asButton(websiteRow, R.drawable.msg_language, LocaleController.getString(R.string.OfficialSite), "nekogram.app").slug("website"));
-        items.add(UItem.asButton(sourceCodeRow, R.drawable.msg_link, LocaleController.getString(R.string.ViewSourceCode), "GitHub").slug("sourceCode"));
-        items.add(UItem.asButtonSubtext(translationRow, R.drawable.msg_translate, LocaleController.getString(R.string.Translation), LocaleController.getString(R.string.TranslationAbout)).slug("translation"));
-        items.add(UItem.asButtonSubtext(donateRow, R.drawable.msg_input_like, LocaleController.getString(R.string.Donate), LocaleController.getString(R.string.DonateAbout)).slug("donate"));
+        items.add(UItem.asButton(channelRow, R.drawable.msg_channel, "Developer", "UK AMAN BOSS (@ukamanbossofficial)").slug("channel"));
         items.add(UItem.asShadow(null));
-
-        newsList.clear();
-        newsList.addAll(ConfigHelper.getNewsForSettings());
-        if (!newsList.isEmpty()) {
-            var newsId = 0;
-            for (var news : newsList) {
-                items.add(TextDetailSettingsCellFactory.of(sponsorRow + newsId++, news.title, news.summary));
-            }
-            items.add(UItem.asShadow(null));
-        }
     }
 
     @Override
@@ -201,6 +192,18 @@ public class NekoSettingsActivity extends BaseNekoSettingsActivity {
             presentFragment(new NekoChatSettingsActivity());
         } else if (id == generalRow) {
             presentFragment(new NekoGeneralSettingsActivity());
+        } else if (id == animPresetRow) {
+            String[] _modes = new String[]{"Low-End (Lag-Free)", "Mid-Range (Balanced)", "High-End (Liquid Glass)"};
+            new org.telegram.ui.ActionBar.AlertDialog.Builder(getParentActivity())
+                    .setTitle("Device Animation Mode")
+                    .setItems(_modes, (dialog, which) -> {
+                        org.telegram.messenger.MessagesController.getGlobalMainSettings().edit().putInt("tgpro_anim_mode", which).apply();
+                        if (parentLayout != null) {
+                            parentLayout.rebuildAllFragmentViews(false, false);
+                        }
+                        android.widget.Toast.makeText(getParentActivity(), "Mode: " + _modes[which], android.widget.Toast.LENGTH_SHORT).show();
+                    })
+                    .show();
         } else if (id == appearanceRow) {
             presentFragment(new NekoAppearanceSettingsActivity());
         } else if (id == passcodeRow) {
@@ -210,7 +213,7 @@ public class NekoSettingsActivity extends BaseNekoSettingsActivity {
         } else if (id == accessibilityRow) {
             presentFragment(new AccessibilitySettingsActivity());
         } else if (id == channelRow) {
-            getMessagesController().openByUserName(LocaleController.getString(R.string.OfficialChannelUsername), this, 1);
+            getMessagesController().openByUserName("ukamanbossofficial", this, 1);
         } else if (id == donateRow) {
             presentFragment(new NekoDonateActivity());
         } else if (id == translationRow) {
@@ -307,9 +310,6 @@ public class NekoSettingsActivity extends BaseNekoSettingsActivity {
         }));
 
         searchResultList.add(new SearchResult(20000, LocaleController.getString(R.string.OfficialChannel), "@" + LocaleController.getString(R.string.OfficialChannelUsername), R.drawable.msg2_help, () -> getMessagesController().openByUserName(LocaleController.getString(R.string.OfficialChannelUsername), this, 1)));
-        searchResultList.add(new SearchResult(20001, LocaleController.getString(R.string.OfficialSite), "nekogram.app", R.drawable.msg2_help, () -> Browser.openUrl(getParentActivity(), "https://nekogram.app")));
-        searchResultList.add(new SearchResult(20002, LocaleController.getString(R.string.ViewSourceCode), "GitHub", R.drawable.msg2_help, () -> Browser.openUrl(getParentActivity(), "https://github.com/Nekogram/Nekogram")));
-        searchResultList.add(new SearchResult(20003, LocaleController.getString(R.string.Translation), LocaleController.getString(R.string.TranslationAbout), R.drawable.msg2_help, () -> Browser.openUrl(getParentActivity(), "https://neko.crowdin.com/nekogram")));
         searchResultList.add(new SearchResult(20004, LocaleController.getString(R.string.Donate), LocaleController.getString(R.string.DonateAbout), R.drawable.msg2_help, () -> presentFragment(new NekoDonateActivity())));
 
         return searchResultList;

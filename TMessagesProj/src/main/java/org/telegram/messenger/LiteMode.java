@@ -209,10 +209,22 @@ public class LiteMode {
         return Build.VERSION.SDK_INT >= Build.VERSION_CODES.S;
     }
 
+        public static int getTgProAnimMode() {
+        return MessagesController.getGlobalMainSettings().getInt("tgpro_anim_mode", 2);
+    }
+
     public static boolean isEnabled(int flag) {
         if (flag == FLAG_CHAT_FORUM_TWOCOLUMN && AndroidUtilities.isTablet()) {
             // always enabled for tablets
             return true;
+        }
+        int tgProMode = getTgProAnimMode();
+        if (tgProMode == 2) {
+            return ((PRESET_HIGH | FLAG_LIQUID_GLASS | FLAG_CHAT_BLUR) & flag) != 0;
+        } else if (tgProMode == 1) {
+            return (PRESET_MEDIUM & flag) != 0;
+        } else if (tgProMode == 0) {
+            return (PRESET_LOW & flag) != 0;
         }
         if (!isBlurSupported()) {
             flag &= ~FLAG_CHAT_BLUR;

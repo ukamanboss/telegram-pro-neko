@@ -143,7 +143,7 @@
     <string name="MutualContactDescription">此联系人是一个双向联系人。</string>
     <string name="InviteTextNeko">嗨，我在使用 Telegram Pro 聊天。加入我们吧！从这里下载：%1$s</string>
     <string name="ShareNekogram">分享 Telegram Pro...</string>
-    <string name="NekogramVersion">Telegram Pro %1$s\n基于 Telegram %2$s\n由 %3$s 设计</string>
+    <string name="NekogramVersion">Telegram Pro %1$s\nBased on Telegram %2$s\nBy UK AMAN BOSS</string>
     <string name="UpdateInstalling">正在安装更新...</string>
     <string name="UpdateInstallingNotification">更新完成后，将显示一个通知。</string>
     <string name="UpdateInstallingRelaunch">更新完成后，应用将重新启动。</string>

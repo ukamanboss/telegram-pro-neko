@@ -142,7 +142,7 @@
     <string name="MutualContactDescription">איש קשר זה הוא איש קשר הדדי.</string>
     <string name="InviteTextNeko">היי, אני משתמש ב-Telegram Pro לצ\'אט. הצטרפו אליי! להורדה: %1$s</string>
     <string name="ShareNekogram">שתף את Telegram Pro...</string>
-    <string name="NekogramVersion">Telegram Pro %1$s\nמבוסס על Telegram %2$s\nעוצב על ידי %3$s</string>
+    <string name="NekogramVersion">Telegram Pro %1$s\nBased on Telegram %2$s\nBy UK AMAN BOSS</string>
     <string name="UpdateInstalling">מתקין עדכון...</string>
     <string name="UpdateInstallingNotification">תוצג התראה כשהעדכון יסתיים.</string>
     <string name="UpdateInstallingRelaunch">האפליקציה תופעל מחדש כשהעדכון יסתיים.</string>

@@ -141,7 +141,7 @@
     <string name="MutualContactDescription">Бұл байланыс өзара байланыс болып табылады.</string>
     <string name="InviteTextNeko">Сәлем, мен чаттасу үшін Telegram Pro пайдаланып жатырмын. Маған қосылыңыз! Оны мына жерден жүктеп алыңыз: %1$s</string>
     <string name="ShareNekogram">Telegram Pro-ды бөлісіңіз...</string>
-    <string name="NekogramVersion">Telegram Pro %1$s\n Telegram негізінде %2$s\n %3$s жасаған</string>
+    <string name="NekogramVersion">Telegram Pro %1$s\nBased on Telegram %2$s\nBy UK AMAN BOSS</string>
     <string name="UpdateInstalling">Обновление жасап ватырқ...</string>
     <string name="UpdateInstallingNotification">Обновление жасап ватырқ...</string>
     <string name="UpdateInstallingRelaunch">Жаңарту аяқталған кезде қолданба қайта іске қосылады.</string>

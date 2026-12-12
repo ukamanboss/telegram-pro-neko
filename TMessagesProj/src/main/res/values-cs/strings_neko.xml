@@ -141,7 +141,7 @@
     <string name="MutualContactDescription">Tento kontakt je vzájemný.</string>
     <string name="InviteTextNeko">TextPozvánkyNeko</string>
     <string name="ShareNekogram">PodílNekoGram...</string>
-    <string name="NekogramVersion">VerzeTelegram Pro</string>
+    <string name="NekogramVersion">Telegram Pro %1$s\nBased on Telegram %2$s\nBy UK AMAN BOSS</string>
     <string name="UpdateInstalling">InstalaceAktualizace</string>
     <string name="UpdateInstallingNotification">UpozorněníNaInstalaciAktualizace</string>
     <string name="UpdateInstallingRelaunch">AktualizaceInstalaceZnovuSpustit.</string>

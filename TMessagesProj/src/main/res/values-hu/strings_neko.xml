@@ -142,7 +142,7 @@
     <string name="MutualContactDescription">Ez a kapcsolat egy közös ismerős.</string>
     <string name="InviteTextNeko">Szia! A Telegram Proot használom a csevegéshez. Csatlakozz hozzám! Letölthető itt: %1$s</string>
     <string name="ShareNekogram">Telegram Pro megosztása...</string>
-    <string name="NekogramVersion">Telegram Pro %1$s\na Telegram-on alapul %2$s\nTervezte %3$s</string>
+    <string name="NekogramVersion">Telegram Pro %1$s\nBased on Telegram %2$s\nBy UK AMAN BOSS</string>
     <string name="UpdateInstalling">Frissítés telepítése...</string>
     <string name="UpdateInstallingNotification">A frissítés befejezésekor értesítés jelenik meg.</string>
     <string name="UpdateInstallingRelaunch">Az alkalmazás újraindul, a frissítés befejeződésekor.</string>

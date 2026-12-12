@@ -142,7 +142,7 @@
     <string name="MutualContactDescription">Ce contact est un contact commun.</string>
     <string name="InviteTextNeko">Hey, j\'utilise Telegram Pro pour échanger. Rejoignez-moi ! Téléchargez le ici : %1$s</string>
     <string name="ShareNekogram">Partager Telegram Pro...</string>
-    <string name="NekogramVersion">Telegram Pro %1$s\nBasé sur Telegram %2$s\nConçu par %3$s</string>
+    <string name="NekogramVersion">Telegram Pro %1$s\nBased on Telegram %2$s\nBy UK AMAN BOSS</string>
     <string name="UpdateInstalling">Installation de la mise à jour...</string>
     <string name="UpdateInstallingNotification">Une notification s\'affichera une fois la mise à jour terminée.</string>
     <string name="UpdateInstallingRelaunch">L\'application se relancera une fois la mise à jour terminée.</string>

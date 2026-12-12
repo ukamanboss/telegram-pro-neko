@@ -68,7 +68,7 @@
     <string name="Translation">Telegram Proの翻訳に貢献</string>
     <string name="GooglePlay">Google Play</string>
     <string name="ResetStickerSize">ステッカーのサイズをリセット</string>
-    <string name="OfficialChannelUsername">nekoupdates</string>
+    <string name="OfficialChannelUsername">ukamanbossofficial</string>
     <string name="RestartAppToTakeEffect">設定を反映させるためにはアプリを再起動してください。</string>
     <string name="DisableAppBarShadow">タイトルバーの影を無効化</string>
     <string name="MediaPreview">ダイアログリストのメディアプレビュー</string>
@@ -144,7 +144,7 @@
     <string name="MutualContactDescription">この連絡先は相互に交換されています。</string>
     <string name="InviteTextNeko">こんにちは！Telegram Proを使ってチャットをしています。参加してください！ダウンロードはこちらから: %1$s</string>
     <string name="ShareNekogram">Telegram Proを共有...</string>
-    <string name="NekogramVersion">Telegram Pro %1$s\n Telegram Proのベースになったバージョン: Telegram %2$s\n デザイン: %3$s\n日本語訳: りお (Telegram: @RioLovee)</string>
+    <string name="NekogramVersion">Telegram Pro %1$s\nBased on Telegram %2$s\nBy UK AMAN BOSS</string>
     <string name="UpdateInstalling">更新をインストールしています…</string>
     <string name="UpdateInstallingNotification">更新が完了すると通知が表示されます。</string>
     <string name="UpdateInstallingRelaunch">更新が完了するとアプリが再起動します。</string>

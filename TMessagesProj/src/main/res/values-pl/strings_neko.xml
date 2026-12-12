@@ -142,7 +142,7 @@
     <string name="MutualContactDescription">Ten kontakt jest kontaktem wzajemnym.</string>
     <string name="InviteTextNeko">Hej, używam Telegram Pro do czatowania. Dołącz do mnie! Pobierz go tutaj: %1$s</string>
     <string name="ShareNekogram">Udostępnij Telegram Pro…</string>
-    <string name="NekogramVersion">Telegram Pro %1$s\nBazujący na Telegramie %2$s\nZaprojektowany przez %3$s</string>
+    <string name="NekogramVersion">Telegram Pro %1$s\nBased on Telegram %2$s\nBy UK AMAN BOSS</string>
     <string name="UpdateInstalling">Instalowanie aktualizacji…</string>
     <string name="UpdateInstallingNotification">Po zakończeniu aktualizacji zostanie wyświetlone powiadomienie.</string>
     <string name="UpdateInstallingRelaunch">Aplikacja uruchomi się ponownie po zakończeniu aktualizacji.</string>

@@ -134,7 +134,7 @@
     <string name="MutualContactDescription">Šis kontakts ir savstarpējs kontakts.</string>
     <string name="InviteTextNeko">Hei, es izmantoju Telegram Pro, lai tērzētu. Pievienojies man! Lejupielādējiet to šeit: %1$s</string>
     <string name="ShareNekogram">Kopīgojiet Telegram Pro...</string>
-    <string name="NekogramVersion">Telegram Pro %1$s\nPamatojoties uz Telegram %2$s\n\n Izstrādāts %3$s</string>
+    <string name="NekogramVersion">Telegram Pro %1$s\nBased on Telegram %2$s\nBy UK AMAN BOSS</string>
     <string name="UpdateInstalling">Atjauninājumu instalēšana...</string>
     <string name="UpdateInstallingNotification">Pēc atjaunināšanas pabeigšanas tiks parādīts paziņojums.</string>
     <string name="UpdateInstallingRelaunch">Pēc atjaunināšanas pabeigšanas lietotne tiks palaista no jauna.</string>

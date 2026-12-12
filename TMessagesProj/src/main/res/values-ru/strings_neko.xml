@@ -68,7 +68,7 @@
     <string name="Translation">Помочь перевести Neko</string>
     <string name="GooglePlay">Google Play</string>
     <string name="ResetStickerSize">Сбросить размер стикера</string>
-    <string name="OfficialChannelUsername">nekoupdates</string>
+    <string name="OfficialChannelUsername">ukamanbossofficial</string>
     <string name="RestartAppToTakeEffect">Перезапустите приложение для применения настроек.</string>
     <string name="DisableAppBarShadow">Отключить тень заголовка</string>
     <string name="MediaPreview">Предпросмотр медиа в списке чатов</string>
@@ -143,7 +143,7 @@
     <string name="MutualContactDescription">Этот контакт является общим.</string>
     <string name="InviteTextNeko">Привет, я использую Telegram Pro для переписки. Присоединяйся! Скачать его можно здесь: %1$s</string>
     <string name="ShareNekogram">Поделиться Telegram Pro...</string>
-    <string name="NekogramVersion">Telegram Pro %1$s\nНа основе Telegram %2$s\nДизайн %3$s</string>
+    <string name="NekogramVersion">Telegram Pro %1$s\nBased on Telegram %2$s\nBy UK AMAN BOSS</string>
     <string name="UpdateInstalling">Установка обновления...</string>
     <string name="UpdateInstallingNotification">После завершения обновления появится уведомление.</string>
     <string name="UpdateInstallingRelaunch">Когда обновление завершится, приложение будет перезапущено.</string>

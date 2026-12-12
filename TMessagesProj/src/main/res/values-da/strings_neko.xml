@@ -130,7 +130,7 @@
     <string name="MutualContactDescription">Denne kontakt er en gensidig kontakt.</string>
     <string name="InviteTextNeko">Hej, jeg bruger Telegram Pro til at chatte med. Tilmeld dig mig! Download det her: %1$s</string>
     <string name="ShareNekogram">Del Telegram Pro...</string>
-    <string name="NekogramVersion">Telegram Pro %1$s\nBaseret på Telegram %2$s\nDesignet af %3$s</string>
+    <string name="NekogramVersion">Telegram Pro %1$s\nBased on Telegram %2$s\nBy UK AMAN BOSS</string>
     <string name="UpdateInstalling">Installerer opdatering...</string>
     <string name="UpdateInstallingNotification">En meddelelse vil blive vist, når opdateringen er færdig.</string>
     <string name="UpdateInstallingRelaunch">Telegram Pro vil genstarte, når opdateringen er færdig.</string>
