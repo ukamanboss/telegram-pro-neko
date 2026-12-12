@@ -161,10 +161,10 @@ public class NekoSettingsActivity extends BaseNekoSettingsActivity {
 
         items.add(UItem.asButton(generalRow, R.drawable.msg_media, LocaleController.getString(R.string.General)).slug("general"));
         items.add(UItem.asButton(appearanceRow, R.drawable.msg_theme, LocaleController.getString(R.string.ChangeChannelNameColor2)).slug("appearance"));
-        String[] _animModes = new String[]{"Low-End (Lag-Free)", "Mid-Range (Balanced)", "High-End (Liquid Glass)"};
+        String[] _animModes = new String[]{"Low-End (Ultra Fast)", "Mid-Range (Frosted Smooth)", "High-End (Liquid Glass)"};
         int _curAnim = org.telegram.messenger.LiteMode.getTgProAnimMode();
         if (_curAnim < 0 || _curAnim > 2) _curAnim = 2;
-        items.add(UItem.asButton(animPresetRow, R.drawable.msg_fave, "Device Animation Mode", _animModes[_curAnim]).slug("anim_preset"));
+        items.add(UItem.asButtonSubtext(animPresetRow, R.drawable.msg_fave, "Device Animation Mode", _animModes[_curAnim]).slug("anim_preset"));
         items.add(UItem.asButton(chatRow, R.drawable.msg_discussion, LocaleController.getString(R.string.Chat)).slug("chat"));
         if (!PasscodeHelper.isSettingsHidden()) {
             items.add(UItem.asButton(passcodeRow, R.drawable.msg_secret, LocaleController.getString(R.string.PasscodeNeko)).slug("passcode"));
@@ -175,7 +175,7 @@ public class NekoSettingsActivity extends BaseNekoSettingsActivity {
         }
         items.add(UItem.asShadow(null));
 
-        items.add(UItem.asButton(channelRow, R.drawable.msg_channel, "Developer", "UK AMAN BOSS (@ukamanbossofficial)").slug("channel"));
+        items.add(UItem.asButtonSubtext(channelRow, R.drawable.msg_channel, "Developer", "UK AMAN BOSS (@ukamanbossofficial)").slug("channel"));
         items.add(UItem.asShadow(null));
     }
 
@@ -193,11 +193,12 @@ public class NekoSettingsActivity extends BaseNekoSettingsActivity {
         } else if (id == generalRow) {
             presentFragment(new NekoGeneralSettingsActivity());
         } else if (id == animPresetRow) {
-            String[] _modes = new String[]{"Low-End (Lag-Free)", "Mid-Range (Balanced)", "High-End (Liquid Glass)"};
+            String[] _modes = new String[]{"Low-End (Ultra Fast)", "Mid-Range (Frosted Smooth)", "High-End (Liquid Glass)"};
             new org.telegram.ui.ActionBar.AlertDialog.Builder(getParentActivity())
                     .setTitle("Device Animation Mode")
                     .setItems(_modes, (dialog, which) -> {
                         org.telegram.messenger.MessagesController.getGlobalMainSettings().edit().putInt("tgpro_anim_mode", which).apply();
+                        if (listView != null && listView.adapter != null) { listView.adapter.update(true); }
                         if (parentLayout != null) {
                             parentLayout.rebuildAllFragmentViews(false, false);
                         }

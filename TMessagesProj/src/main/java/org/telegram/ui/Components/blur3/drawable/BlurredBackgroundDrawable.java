@@ -742,14 +742,22 @@ public class BlurredBackgroundDrawable extends GlassDrawable implements Theme.Co
     }
 
     private boolean isLiquidGlassEffectEnabled() {
-        if (org.telegram.messenger.LiteMode.getTgProAnimMode() == 2 && Build.VERSION.SDK_INT >= 33) {
+        int _m = org.telegram.messenger.LiteMode.getTgProAnimMode();
+        if (_m == 2 && Build.VERSION.SDK_INT >= 33) {
             return liquidGlassEffectAllowed;
         }
-        return liquidGlassEffectAllowed && getGlassSettings().isLiquidGlassEnabled && Build.VERSION.SDK_INT >= 33;
+        return false;
     }
 
     private GlassSource pickSource() {
-        if (org.telegram.messenger.LiteMode.getTgProAnimMode() == 2 && Build.VERSION.SDK_INT >= 33) {
+        int _m = org.telegram.messenger.LiteMode.getTgProAnimMode();
+        if (_m == 0) {
+            return staticSource;
+        }
+        if (_m == 1) {
+            return frostedSource;
+        }
+        if (_m == 2 && Build.VERSION.SDK_INT >= 33) {
             return liquidGlassEffectAllowed ? glassSource : frostedSource;
         }
         if (!getGlassSettings().isBlurEnabled) {
