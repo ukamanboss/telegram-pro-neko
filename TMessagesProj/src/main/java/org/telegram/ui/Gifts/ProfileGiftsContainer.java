@@ -1457,6 +1457,17 @@ public class ProfileGiftsContainer extends FrameLayout implements NotificationCe
         button.setRoundRadius(dp(19));
         button.setText(sendGiftsToFriendsText, false);
         button.setStateListAnimator(null);
+            if (android.os.Build.VERSION.SDK_INT >= 23) {
+                int _gm = org.telegram.messenger.LiteMode.getTgProAnimMode();
+                android.graphics.drawable.GradientDrawable _giftGlass = new android.graphics.drawable.GradientDrawable(
+                        android.graphics.drawable.GradientDrawable.Orientation.TOP_BOTTOM,
+                        _gm == 2 ? new int[]{0x4EFFFFFF, 0x0AFFFFFF, 0x24FFFFFF} : (_gm == 1 ? new int[]{0x34FFFFFF, 0x06FFFFFF, 0x16FFFFFF} : new int[]{0x1EFFFFFF, 0x00FFFFFF, 0x0EFFFFFF})
+                );
+                _giftGlass.setCornerRadius(dp(19));
+                _giftGlass.setStroke(dp(_gm == 2 ? 1.25f : 1.0f), _gm == 2 ? 0x8CFFFFFF : (_gm == 1 ? 0x60FFFFFF : 0x3AFFFFFF));
+                button.setForeground(_giftGlass);
+                button.setAlpha(_gm == 2 ? 0.88f : (_gm == 1 ? 0.92f : 0.97f));
+            }
         button2.addView(button, LayoutHelper.createFrame(LayoutHelper.WRAP_CONTENT, LayoutHelper.MATCH_PARENT, Gravity.CENTER));
         button2.setOnClickListener(v -> {
             if (!collections.isMine() || viewPager.getCurrentPosition() == 0) {

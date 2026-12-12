@@ -1667,7 +1667,7 @@ public class FilterTabsView extends FrameLayout {
             int tgpro_folder_glass = org.telegram.messenger.LiteMode.getTgProAnimMode();
             boolean _fDark = org.telegram.ui.ActionBar.Theme.isCurrentThemeDark();
             selectorDrawable.setStroke(dp(tgpro_folder_glass == 2 ? 1.25f : 1.0f), _fDark ? (tgpro_folder_glass == 2 ? 0xD0FFFFFF : 0x90FFFFFF) : 0x50000000);
-            selectorDrawable.setAlpha(tgpro_folder_glass == 2 ? 74 : (tgpro_folder_glass == 1 ? 58 : 44));
+            selectorDrawable.setAlpha(tgpro_folder_glass == 2 ? 96 : (tgpro_folder_glass == 1 ? 74 : 52));
             selectorDrawable.draw(canvas);
             canvas.restore();
         }

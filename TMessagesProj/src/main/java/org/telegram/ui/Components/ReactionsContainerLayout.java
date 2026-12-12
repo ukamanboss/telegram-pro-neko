@@ -440,9 +440,13 @@ public class ReactionsContainerLayout extends FrameLayout implements Notificatio
         nextRecentReaction.getLayoutParams().height = size;
 
         if (type == TYPE_STORY_LIKES || type == TYPE_STICKER_SET_EMOJI) {
-            bgPaint.setColor(ColorUtils.blendARGB(Color.BLACK, Color.WHITE, 0.13f));
+            int tgpro_react_bg = org.telegram.messenger.LiteMode.getTgProAnimMode();
+            int _rb1 = ColorUtils.blendARGB(Color.BLACK, Color.WHITE, 0.13f);
+            bgPaint.setColor(tgpro_react_bg == 2 ? ColorUtils.setAlphaComponent(_rb1, 168) : (tgpro_react_bg == 1 ? ColorUtils.setAlphaComponent(_rb1, 198) : _rb1));
         } else {
-            bgPaint.setColor(Theme.getColor(Theme.key_actionBarDefaultSubmenuBackground, resourcesProvider));
+            int _rm2 = org.telegram.messenger.LiteMode.getTgProAnimMode();
+            int _rb2 = Theme.getColor(Theme.key_actionBarDefaultSubmenuBackground, resourcesProvider);
+            bgPaint.setColor(_rm2 == 2 ? ColorUtils.setAlphaComponent(_rb2, 176) : (_rm2 == 1 ? ColorUtils.setAlphaComponent(_rb2, 206) : _rb2));
         }
         MediaDataController.getInstance(currentAccount).preloadDefaultReactions();
     }

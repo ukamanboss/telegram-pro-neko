@@ -541,7 +541,7 @@ public class PeerStoriesView extends SizeNotifierFrameLayout implements Notifica
             }
         };
 
-        blurredBackgroundColorProvider = new BlurredBackgroundColorProviderThemed(resourcesProvider, Theme.key_chat_messagePanelBackground, 0.8f);
+        blurredBackgroundColorProvider = new BlurredBackgroundColorProviderThemed(resourcesProvider, Theme.key_chat_messagePanelBackground, 0.42f);
 
         blurredBackgroundSourceFallback = new GlassSourceColor();
         blurredBackgroundSourceFallback.setColor(ColorUtils.blendARGB(Color.BLACK, Color.WHITE, 0.2f));
@@ -7932,7 +7932,8 @@ public class PeerStoriesView extends SizeNotifierFrameLayout implements Notifica
             reactionsContainerLayout.setHint(getString(isGroup ? R.string.StoryGroupReactionsHint : R.string.StoryReactionsHint));
             reactionsContainerLayout.skipEnterAnimation = true;
             addView(reactionsContainerLayout, reactionsContainerIndex, LayoutHelper.createFrame(LayoutHelper.WRAP_CONTENT, 52 + 20, Gravity.TOP | Gravity.CENTER_HORIZONTAL, 0, 0, 0, 64));
-            reactionsContainerLayout.setDelegate(new ReactionsContainerLayout.ReactionsContainerDelegate() {
+            /* tgpro_story_react_glass */ if (blurredBackgroundDrawableFactory != null) { reactionsContainerLayout.setBackgroundFactory(blurredBackgroundDrawableFactory, org.telegram.ui.Components.blur3.drawable.color.impl.BlurredBackgroundProviderImpl.photoViewer(resourcesProvider)); }
+        reactionsContainerLayout.setDelegate(new ReactionsContainerLayout.ReactionsContainerDelegate() {
                 @Override
                 public void onReactionClicked(View view, ReactionsLayoutInBubble.VisibleReaction visibleReaction, boolean longpress, boolean addToRecent) {
                     onReactionClickedInternal(view, visibleReaction, longpress, addToRecent, !longpress);
@@ -8059,7 +8060,8 @@ public class PeerStoriesView extends SizeNotifierFrameLayout implements Notifica
 
             addView(likesReactionLayout, getChildCount() - 1, LayoutHelper.createFrame(LayoutHelper.WRAP_CONTENT, 52 + 22, Gravity.TOP | Gravity.RIGHT, 0, 0, 12, 64));
             likesReactionLayout.setVisibility(View.GONE);
-            likesReactionLayout.setDelegate(new ReactionsContainerLayout.ReactionsContainerDelegate() {
+            if (blurredBackgroundDrawableFactory != null) { likesReactionLayout.setBackgroundFactory(blurredBackgroundDrawableFactory, org.telegram.ui.Components.blur3.drawable.color.impl.BlurredBackgroundProviderImpl.photoViewer(resourcesProvider)); }
+        likesReactionLayout.setDelegate(new ReactionsContainerLayout.ReactionsContainerDelegate() {
                 @Override
                 public void onReactionClicked(View view, ReactionsLayoutInBubble.VisibleReaction visibleReaction, boolean longpress, boolean addToRecent) {
                     Runnable runnable = () -> {

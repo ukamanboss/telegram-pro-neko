@@ -3713,8 +3713,47 @@ public class RecyclerListView extends RecyclerView implements IBlur3Capture {
         drawSectionBackgroundRect(canvas, AndroidUtilities.rectTmp, sectionRadius, sectionRadius, from.getAlpha());
     }
 
+    private android.graphics.Paint tgProCardRimPaint;
+    private android.graphics.Paint tgProCardSheenPaint;
+    private android.graphics.Path tgProCardPath;
+    private final android.graphics.RectF tgProCardRect = new android.graphics.RectF();
+    private final float[] tgProCardRadii = new float[8];
+
     private void drawSectionBackgroundRect(Canvas canvas, RectF rect, float topRadius, float bottomRadius, float alpha) {
         drawSectionBackground.run(canvas, rect, topRadius, bottomRadius, alpha);
+        if (alpha > 0.02f && rect != null && rect.width() > 4f && rect.height() > 4f) {
+            int _cm = org.telegram.messenger.LiteMode.getTgProAnimMode();
+            boolean _dk = org.telegram.ui.ActionBar.Theme.isCurrentThemeDark();
+            if (tgProCardRimPaint == null) {
+                tgProCardRimPaint = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+                tgProCardRimPaint.setStyle(android.graphics.Paint.Style.STROKE);
+                tgProCardSheenPaint = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+                tgProCardSheenPaint.setStyle(android.graphics.Paint.Style.FILL);
+                tgProCardPath = new android.graphics.Path();
+            }
+            float _sw = org.telegram.messenger.AndroidUtilities.dpf2(_cm == 2 ? 1.05f : (_cm == 1 ? 0.9f : 0.7f));
+            tgProCardRimPaint.setStrokeWidth(_sw);
+            int _rimBase = _dk ? (_cm == 2 ? 0x4CFFFFFF : (_cm == 1 ? 0x34FFFFFF : 0x1EFFFFFF)) : (_cm == 2 ? 0x99FFFFFF : (_cm == 1 ? 0x6CFFFFFF : 0x40FFFFFF));
+            int _rimAlpha = Math.round(android.graphics.Color.alpha(_rimBase) * Math.min(1f, alpha));
+            tgProCardRimPaint.setColor(androidx.core.graphics.ColorUtils.setAlphaComponent(_rimBase, _rimAlpha));
+            tgProCardRect.set(rect.left + _sw * 0.5f, rect.top + _sw * 0.5f, rect.right - _sw * 0.5f, rect.bottom - _sw * 0.5f);
+            tgProCardRadii[0] = tgProCardRadii[1] = tgProCardRadii[2] = tgProCardRadii[3] = topRadius;
+            tgProCardRadii[4] = tgProCardRadii[5] = tgProCardRadii[6] = tgProCardRadii[7] = bottomRadius;
+            tgProCardPath.reset();
+            tgProCardPath.addRoundRect(tgProCardRect, tgProCardRadii, android.graphics.Path.Direction.CW);
+            if (_cm == 2 && _dk) {
+                int _shAlpha = Math.round(22 * Math.min(1f, alpha));
+                tgProCardSheenPaint.setShader(new android.graphics.LinearGradient(
+                        tgProCardRect.left, tgProCardRect.top,
+                        tgProCardRect.left, tgProCardRect.top + org.telegram.messenger.AndroidUtilities.dpf2(26f),
+                        androidx.core.graphics.ColorUtils.setAlphaComponent(0xFFFFFFFF, _shAlpha),
+                        0x00FFFFFF,
+                        android.graphics.Shader.TileMode.CLAMP
+                ));
+                canvas.drawPath(tgProCardPath, tgProCardSheenPaint);
+            }
+            canvas.drawPath(tgProCardPath, tgProCardRimPaint);
+        }
     }
 
     private boolean hasAbove(View view, int index) {

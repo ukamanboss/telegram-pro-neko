@@ -4731,6 +4731,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
         contentView.addView(floatingButtonStories, FragmentFloatingButton.createSubButtonLayoutParams());
 
         floatingButton3 = new FragmentFloatingButton(context, resourceProvider);
+        if (iBlur3FactoryLiquidGlass != null) { floatingButton3.setTgProLiveGlass(iBlur3FactoryLiquidGlass.create(floatingButton3, BlurredBackgroundProviderImpl.topPanelTabs(resourceProvider))); }
         contentView.addView(floatingButton3, FragmentFloatingButton.createDefaultLayoutParams());
         floatingButton3.setOnClickListener(v -> {
             if (parentLayout != null && parentLayout.isInPreviewMode()) {

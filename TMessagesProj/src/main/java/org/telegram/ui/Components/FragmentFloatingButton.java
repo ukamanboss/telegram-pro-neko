@@ -149,6 +149,18 @@ public class FragmentFloatingButton extends FrameLayout implements FactorAnimato
     private BlurredBackgroundColorProviderThemed iBlur3ColorProviderTabs;
 
     private Drawable themedBackground;
+    private BlurredBackgroundDrawable tgProLiveGlass;
+
+    public void setTgProLiveGlass(BlurredBackgroundDrawable drawable) {
+        this.tgProLiveGlass = drawable;
+        if (drawable != null) {
+            drawable.setRadius(dp(24));
+            drawable.setPadding(dp(6));
+            if (themedBackground != null) {
+                setBackground(new android.graphics.drawable.LayerDrawable(new Drawable[]{drawable, themedBackground}));
+            }
+        }
+    }
     private int themedIconColor;
     private boolean themedIconColorSet;
     private int themedBackgroundColor, themedBackgroundPressedColor;
@@ -199,7 +211,7 @@ public class FragmentFloatingButton extends FrameLayout implements FactorAnimato
             progressView.setProgressColor(Theme.getColor(Theme.key_chats_actionIcon, resourcesProvider));
             int _fabMode = org.telegram.messenger.LiteMode.getTgProAnimMode();
             int _rawFab = Theme.getColor(Theme.key_featuredStickers_addButton, resourcesProvider);
-            final int color = _fabMode == 2 ? androidx.core.graphics.ColorUtils.setAlphaComponent(_rawFab, 176) : (_fabMode == 1 ? androidx.core.graphics.ColorUtils.setAlphaComponent(_rawFab, 196) : androidx.core.graphics.ColorUtils.setAlphaComponent(_rawFab, 228));
+            final int color = _fabMode == 2 ? androidx.core.graphics.ColorUtils.setAlphaComponent(_rawFab, 124) : (_fabMode == 1 ? androidx.core.graphics.ColorUtils.setAlphaComponent(_rawFab, 158) : androidx.core.graphics.ColorUtils.setAlphaComponent(_rawFab, 228));
             final int pressedColor = Theme.getColor(Theme.key_featuredStickers_addButtonPressed, resourcesProvider);
             if (android.os.Build.VERSION.SDK_INT >= 23) {
                 android.graphics.drawable.GradientDrawable tgpro_fab_glass = new android.graphics.drawable.GradientDrawable(
@@ -221,7 +233,8 @@ public class FragmentFloatingButton extends FrameLayout implements FactorAnimato
             } else {
                 themedBackgroundColor = color;
                 themedBackgroundPressedColor = pressedColor;
-                setBackground(themedBackground = Theme.createSimpleSelectorCircleDrawable(dp(48), color, pressedColor));
+                themedBackground = Theme.createSimpleSelectorCircleDrawable(dp(48), color, pressedColor);
+                setBackground(tgProLiveGlass != null ? new android.graphics.drawable.LayerDrawable(new Drawable[]{tgProLiveGlass, themedBackground}) : themedBackground);
             }
         }
     }
