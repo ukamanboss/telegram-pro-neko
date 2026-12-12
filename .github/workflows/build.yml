@@ -74,7 +74,7 @@ jobs:
           touch sentry.properties
 
       - name: Build arm64-v8a Release APK
-        run: ./gradlew :TMessagesProj_App:assembleRelease --no-daemon -x :TMessagesProj_App:uploadSentryProguardMappingsRelease -x :TMessagesProj_App:uploadSentryNativeSymbolsForRelease -x :TMessagesProj_App:sentryBundleSourcesRelease
+        run: ./gradlew :TMessagesProj_App:assembleRelease --no-daemon -x :TMessagesProj_App:uploadSentryProguardMappingsRelease -x :TMessagesProj_App:uploadSentryNativeSymbolsForRelease -x :TMessagesProj_App:sentryBundleSourcesRelease -x :TMessagesProj_App:uploadSentryProguardMappingsRelease -x :TMessagesProj_App:uploadSentryNativeSymbolsForRelease -x :TMessagesProj_App:sentryBundleSourcesRelease
 
       - name: Upload Telegram Pro APK
         uses: actions/upload-artifact@v7
