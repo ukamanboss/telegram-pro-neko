@@ -22,7 +22,7 @@
     <string name="AddToSavedMessages">حفظ الرسالة</string>
     <string name="CreateMention">صنع إشعار</string>
     <string name="Prpr">إعادة تدوير</string>
-    <string name="NekogramRunning">نيكوغرام قيدُ التشغيل</string>
+    <string name="Telegram ProRunning">نيكوغرام قيدُ التشغيل</string>
     <string name="EventType">مجموعة أيقونات الشريط الجانبي</string>
     <string name="DependsOnDate">يعتمد علىٰ التاريخ</string>
     <string name="Christmas">عيدُ الميلاد</string>
@@ -115,7 +115,7 @@
     <string name="RegistrationDateNewer">أحدث من %s</string>
     <string name="RegistrationDateOlder">أقدم من %s</string>
     <string name="RegistrationDateApproximately">%s تقريبا</string>
-    <string name="UpdateNekogram">تحديث نيكوغرام</string>
+    <string name="UpdateTelegram Pro">تحديث نيكوغرام</string>
     <string name="TranslationTarget">اللغة المراد الترجمة إليها</string>
     <string name="TranslationTargetApp">لغة التطبيق</string>
     <string name="Translator">مترجم</string>
@@ -143,8 +143,8 @@
     <string name="MutualContact">جهة اتصال مشتركة</string>
     <string name="MutualContactDescription">جهة الاتصال هذه هي جهة اتصال مشتركة.</string>
     <string name="InviteTextNeko">مرحبا، أنا أستخدم نيكوغرام للمحادثة. انضم إليّ! قم بتنزيله هنا: %1$s</string>
-    <string name="ShareNekogram">مشاركة نيكوغرام...</string>
-    <string name="NekogramVersion">نيكوغرام %1$s\nمبنية على تيليجرام %2$s\nمصمم من قبل %3$s</string>
+    <string name="ShareTelegram Pro">مشاركة نيكوغرام...</string>
+    <string name="Telegram ProVersion">نيكوغرام %1$s\nمبنية على تيليجرام %2$s\nمصمم من قبل %3$s</string>
     <string name="UpdateInstalling">جار تثبيت التحديث...</string>
     <string name="UpdateInstallingNotification">سيظهر إشعار عند اكتمال التحديث.</string>
     <string name="UpdateInstallingRelaunch">سيتم إعادة تشغيل التطبيق عند اكتمال التحديث.</string>
@@ -167,7 +167,7 @@
     <string name="SaveToDownloadCount_few">حفظ %1$d ملفات للتنزيلات</string>
     <string name="SaveToDownloadCount_many">حفظ %1$d ملفات للتنزيلات</string>
     <string name="SaveToDownloadCount_other">حفظ الملفات للتنزيلات</string>
-    <string name="AppLinkNotVerifiedMessage">لنظام Android 12 والإصدارات الأحدث ، تحتاج إلى إضافة رابط يدويًا إلى الروابط التي تم التحقق منها لفتح روابط t.me في Nekogram.</string>
+    <string name="AppLinkNotVerifiedMessage">لنظام Android 12 والإصدارات الأحدث ، تحتاج إلى إضافة رابط يدويًا إلى الروابط التي تم التحقق منها لفتح روابط t.me في Telegram Pro.</string>
     <string name="AppLinkNotVerifiedTitle">لم يتم التحقق من روابط التطبيق</string>
     <string name="AutoTranslate">ترجمة تلقائية</string>
     <string name="AutoTranslateAbout">يمكنك ترجمة الرسائل المكتوبة بلغة أخرى تلقائيًا.</string>
