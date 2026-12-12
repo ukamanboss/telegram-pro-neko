@@ -451,12 +451,14 @@ public class ViewPagerFixed extends FrameLayout {
         view.setTranslationX(translationX);
         if (org.telegram.messenger.LiteMode.getTgProAnimMode() == 2 && getMeasuredWidth() > 0) {
             float _p = Math.min(1f, Math.abs((float) translationX) / getMeasuredWidth());
-            float _sc = 1f - 0.04f * _p;
+            float _sc = 1f - 0.055f * _p;
             view.setScaleX(_sc);
             view.setScaleY(_sc);
+            view.setAlpha(1f - 0.14f * _p);
         } else if (view.getScaleX() != 1f || view.getScaleY() != 1f) {
             view.setScaleX(1f);
             view.setScaleY(1f);
+            view.setAlpha(1f);
         }
         if (view == viewPages[0]) {
             final int dx = previousTranslationX - translationX;

@@ -1301,7 +1301,7 @@ public class BlurredBackgroundDrawable extends GlassDrawable implements Theme.Co
                     thickness,
                     boundProps.liquidIntensity,
                     boundProps.liquidIndex,
-                    backgroundColor,
+                    (org.telegram.messenger.LiteMode.getTgProAnimMode() == 2 ? androidx.core.graphics.ColorUtils.setAlphaComponent(androidx.core.graphics.ColorUtils.blendARGB(backgroundColor, org.telegram.ui.ActionBar.Theme.getColor(org.telegram.ui.ActionBar.Theme.key_chats_actionBackground), 0.14f), Math.min(android.graphics.Color.alpha(backgroundColor), 120)) : backgroundColor),
                     originX - sL, originY - sT,
                     downsample
                 );

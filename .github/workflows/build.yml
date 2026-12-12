@@ -57,14 +57,11 @@ jobs:
           echo 'org.gradle.parallel=true' >> ~/.gradle/gradle.properties
           echo 'org.gradle.jvmargs=-Xmx8g -XX:MaxMetaspaceSize=1g -Dfile.encoding=UTF-8 -XX:+UseParallelGC' >> ~/.gradle/gradle.properties
 
-          keytool -genkeypair -v -keystore keystore.jks -keyalg RSA -keysize 2048 -validity 10000 \
-            -alias telegrampro -storepass telegrampro123 -keypass telegrampro123 \
-            -dname "CN=TelegramPro, OU=Dev, O=UK, L=Delhi, S=DL, C=IN"
-
+          echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > keystore.jks
           echo "storeFile=${{ github.workspace }}/keystore.jks" > local.properties
-          echo "storePassword=telegrampro123" >> local.properties
-          echo "keyAlias=telegrampro" >> local.properties
-          echo "keyPassword=telegrampro123" >> local.properties
+          echo "storePassword=${{ secrets.KEYSTORE_PASSWORD }}" >> local.properties
+          echo "keyAlias=${{ secrets.KEY_ALIAS }}" >> local.properties
+          echo "keyPassword=${{ secrets.KEY_PASSWORD }}" >> local.properties
           echo "apiId=${{ secrets.API_ID }}" >> local.properties
           echo "apiHash=${{ secrets.API_HASH }}" >> local.properties
           echo "helperBotId=0" >> local.properties

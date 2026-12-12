@@ -8,14 +8,14 @@
     {
       "client_info": {
         "mobilesdk_app_id": "1:123456789000:android:0000000000000001",
-        "android_client_info": { "package_name": "tw.nekomimi.nekogram" }
+        "android_client_info": { "package_name": "com.ukpvt.tgpro" }
       },
       "api_key": [{ "current_key": "AIzaSyDummyKeyForOpenSourceBuildOnly00000" }]
     },
     {
       "client_info": {
         "mobilesdk_app_id": "1:123456789000:android:0000000000000002",
-        "android_client_info": { "package_name": "tw.nekomimi.nekogram.beta" }
+        "android_client_info": { "package_name": "com.ukpvt.tgpro.beta" }
       },
       "api_key": [{ "current_key": "AIzaSyDummyKeyForOpenSourceBuildOnly00000" }]
     }

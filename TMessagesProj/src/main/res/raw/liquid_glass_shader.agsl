@@ -30,8 +30,8 @@ half4 main(in float2 fragCoord) {
   half sdX = sdfRect(p + half2(1.0, 0.0), radius);
   half sdY = sdfRect(p + half2(0.0, 1.0), radius);
 
-  // Thicker optical lens rim for iOS 26 / HarmonyOS curved glass feel
-  half effThick = max(thickness * 1.18, 0.001);
+  // Crystal-clear convex optical lens (iOS 26 style)
+  half effThick = max(thickness * 1.24, 0.001);
   half n_cos = max(effThick + sd, 0.0) / effThick;
   half n_cos2 = n_cos * n_cos;
   half n_sin = sqrt(max(1.0 - n_cos2, 0.0));
@@ -39,38 +39,42 @@ half4 main(in float2 fragCoord) {
 
   half3 refract_vec = refract(half3(0.0, 0.0, -1.0), normal, 1.0 / refract_index);
   half h = sd < -effThick ? effThick : sqrt(max(sd * (-2.0 * effThick - sd), 0.0));
-  half refract_length = (h + 8.5 * effThick) / max(-refract_vec.z, 0.001);
+  half refract_length = (h + 9.0 * effThick) / max(-refract_vec.z, 0.001);
 
-  half2 disp = refract_vec.xy * refract_length * (refract_intensity * 1.38);
+  half rim = pow(clamp(n_cos, 0.0, 1.0), 1.55);
+  half2 disp = refract_vec.xy * refract_length * (refract_intensity * 1.42);
   half2 minBound = center - size + 0.5;
   half2 maxBound = center + size - 0.5;
 
-  // Prismatic RGB dispersion concentrated on the curved glass bevel
-  half2 uvR = clamp(uv + disp * 1.075, minBound, maxBound);
-  half2 uvG = clamp(uv + disp,         minBound, maxBound);
-  half2 uvB = clamp(uv + disp * 0.925, minBound, maxBound);
+  // Prismatic RGB dispersion focused on the curved glass bevel so center stays crystal sharp
+  half edgeSplit = 0.085 * rim;
+  half2 uvR = clamp(uv + disp * (1.0 + edgeSplit), minBound, maxBound);
+  half2 uvG = clamp(uv + disp,                     minBound, maxBound);
+  half2 uvB = clamp(uv + disp * (1.0 - edgeSplit), minBound, maxBound);
 
   half4 sR = img.eval(uvR);
   half4 sG = img.eval(uvG);
   half4 sB = img.eval(uvB);
   half4 glass = half4(sR.r, sG.g, sB.b, sG.a);
 
-  // iOS 26 / HarmonyOS optical vibrancy boost (prevents muddy grey glass)
+  // Luminous crystal vibrancy
   half luma = dot(glass.rgb, half3(0.299, 0.587, 0.114));
-  glass.rgb = clamp(mix(half3(luma), glass.rgb, 1.22), 0.0, glass.a);
+  glass.rgb = clamp(mix(half3(luma), glass.rgb, 1.26), 0.0, glass.a);
 
-  // Crisp directional caustic rim + soft bottom-right internal bounce + hairline glass edge
-  half rim = pow(clamp(n_cos, 0.0, 1.0), 1.65);
-  half hairline = smoothstep(-2.2, 0.0, sd) * 0.24;
-  half3 lightDir = normalize(half3(-0.48, -0.78, 0.40));
-  half3 bounceDir = normalize(half3(0.48, 0.78, 0.42));
+  // Crystal-clear glass tint (less milky fog)
+  half4 clearFg = half4(foreground_color_premultiplied) * 0.78;
+  half4 base = srcOver(clearFg, glass);
 
-  half specTop = pow(max(dot(normal, lightDir), 0.0), 7.5) * rim;
-  half specBot = pow(max(dot(normal, bounceDir), 0.0), 9.0) * rim * 0.50;
-  half fresnel = rim * 0.15;
+  // Crisp white iOS 26 specular caustic rim + internal bounce + glass hairline
+  half hairline = smoothstep(-2.0, 0.0, sd) * 0.30;
+  half3 lightDir = normalize(half3(-0.46, -0.80, 0.38));
+  half3 bounceDir = normalize(half3(0.46, 0.80, 0.40));
 
-  half4 base = srcOver(half4(foreground_color_premultiplied), glass);
-  half highlight = clamp((specTop * 0.52 + specBot + fresnel + hairline) * base.a, 0.0, 0.72);
+  half specTop = pow(max(dot(normal, lightDir), 0.0), 8.0) * rim;
+  half specBot = pow(max(dot(normal, bounceDir), 0.0), 9.0) * rim * 0.55;
+  half fresnel = rim * 0.18;
+
+  half highlight = clamp((specTop * 0.62 + specBot + fresnel + hairline) * base.a, 0.0, 0.78);
   base.rgb = clamp(base.rgb + half3(highlight), 0.0, base.a);
 
   return base;

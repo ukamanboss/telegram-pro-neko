@@ -635,8 +635,8 @@ public class ActionBarLayout extends FrameLayout implements INavigationLayout, F
     private ActionBarPopupWindow.ActionBarPopupWindowLayout previewMenu;
 
     private AnimatorSet currentAnimation;
-    private DecelerateInterpolator decelerateInterpolator = new DecelerateInterpolator(1.5f);
-    private OvershootInterpolator overshootInterpolator = new OvershootInterpolator(1.02f);
+    private DecelerateInterpolator decelerateInterpolator = new DecelerateInterpolator(1.85f);
+    private OvershootInterpolator overshootInterpolator = new OvershootInterpolator(1.10f);
     private AccelerateDecelerateInterpolator accelerateDecelerateInterpolator = new AccelerateDecelerateInterpolator();
 
     public float innerTranslationX;
@@ -2292,7 +2292,7 @@ public class ActionBarLayout extends FrameLayout implements INavigationLayout, F
                 currentAnimation = new AnimatorSet();
                 currentAnimation.playTogether(animators);
                 currentAnimation.setInterpolator(CubicBezierInterpolator.EASE_OUT_QUINT);
-                currentAnimation.setDuration(200);
+                currentAnimation.setDuration((org.telegram.messenger.LiteMode.getTgProAnimMode() == 2 ? 310 : (org.telegram.messenger.LiteMode.getTgProAnimMode() == 1 ? 240 : 140)));
                 currentAnimation.addListener(new AnimatorListenerAdapter() {
                     @Override
                     public void onAnimationEnd(Animator animation) {
@@ -2635,7 +2635,7 @@ public class ActionBarLayout extends FrameLayout implements INavigationLayout, F
         animatorSet.playTogether(
                 ObjectAnimator.ofFloat(fragment.fragmentView, View.SCALE_X, 1.0f, 1.05f, 1.0f),
                 ObjectAnimator.ofFloat(fragment.fragmentView, View.SCALE_Y, 1.0f, 1.05f, 1.0f));
-        animatorSet.setDuration(200);
+        animatorSet.setDuration((org.telegram.messenger.LiteMode.getTgProAnimMode() == 2 ? 310 : (org.telegram.messenger.LiteMode.getTgProAnimMode() == 1 ? 240 : 140)));
         animatorSet.setInterpolator(new CubicBezierInterpolator(0.42, 0.0, 0.58, 1.0));
         animatorSet.addListener(new AnimatorListenerAdapter() {
             @Override
@@ -2847,7 +2847,7 @@ public class ActionBarLayout extends FrameLayout implements INavigationLayout, F
                 currentAnimation = new AnimatorSet();
                 currentAnimation.playTogether(animators);
                 currentAnimation.setInterpolator(accelerateDecelerateInterpolator);
-                currentAnimation.setDuration(200);
+                currentAnimation.setDuration((org.telegram.messenger.LiteMode.getTgProAnimMode() == 2 ? 310 : (org.telegram.messenger.LiteMode.getTgProAnimMode() == 1 ? 240 : 140)));
                 currentAnimation.addListener(new AnimatorListenerAdapter() {
                     @Override
                     public void onAnimationStart(Animator animation) {
