@@ -1502,7 +1502,7 @@ public class AlertDialog extends Dialog implements Drawable.Callback, Notificati
                     ShapeDrawable shapeDrawable = new ShapeDrawable(new RoundRectShape(new float[]{rad, rad, rad, rad, rad, rad, rad, rad}, null, null));
                     shapeDrawable.getPaint().setColor(ColorUtils.setAlphaComponent(backgroundColor, (int) (blurAlpha * 255)));
                     window.setBackgroundDrawable(shapeDrawable);
-                    if (blurBehind) {
+                    if (blurBehind || (org.telegram.messenger.LiteMode.getTgProAnimMode() >= 1 && android.os.Build.VERSION.SDK_INT >= 33)) {
                         params.flags |= WindowManager.LayoutParams.FLAG_BLUR_BEHIND;
                         params.setBlurBehindRadius(20);
                     }

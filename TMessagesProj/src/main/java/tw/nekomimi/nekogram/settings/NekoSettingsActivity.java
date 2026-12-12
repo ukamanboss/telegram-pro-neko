@@ -49,6 +49,8 @@ public class NekoSettingsActivity extends BaseNekoSettingsActivity {
     private final int generalRow = rowId++;
     private final int appearanceRow = rowId++;
     private final int animPresetRow = rowId++;
+    private final int bgStyleRow = rowId++;
+    private final int wallpaperRow = rowId++;
     private final int chatRow = rowId++;
     private final int passcodeRow = rowId++;
     private final int experimentRow = rowId++;
@@ -165,6 +167,11 @@ public class NekoSettingsActivity extends BaseNekoSettingsActivity {
         int _curAnim = org.telegram.messenger.LiteMode.getTgProAnimMode();
         if (_curAnim < 0 || _curAnim > 2) _curAnim = 2;
         items.add(UItem.asButtonSubtext(animPresetRow, R.drawable.msg_fave, "Device Animation Mode", _animModes[_curAnim]).slug("anim_preset"));
+        String[] _bgStyles = new String[]{"Default Theme", "OLED Obsidian Glass", "Midnight Void Blue", "Deep Glass Slate"};
+        int _curBg = org.telegram.messenger.MessagesController.getGlobalMainSettings().getInt("tgpro_bg_style", 1);
+        if (_curBg < 0 || _curBg > 3) _curBg = 1;
+        items.add(UItem.asButtonSubtext(bgStyleRow, R.drawable.msg_theme, "App Background Style", _bgStyles[_curBg]).slug("bg_style"));
+        items.add(UItem.asButtonSubtext(wallpaperRow, R.drawable.msg_photos, "Custom Chat Wallpaper", "Pick gallery photo or gradient").slug("chat_wallpaper"));
         items.add(UItem.asButton(chatRow, R.drawable.msg_discussion, LocaleController.getString(R.string.Chat)).slug("chat"));
         if (!PasscodeHelper.isSettingsHidden()) {
             items.add(UItem.asButton(passcodeRow, R.drawable.msg_secret, LocaleController.getString(R.string.PasscodeNeko)).slug("passcode"));
@@ -205,6 +212,19 @@ public class NekoSettingsActivity extends BaseNekoSettingsActivity {
                         android.widget.Toast.makeText(getParentActivity(), "Mode: " + _modes[which], android.widget.Toast.LENGTH_SHORT).show();
                     })
                     .show();
+        } else if (id == bgStyleRow) {
+            String[] _bgs = new String[]{"Default Theme", "OLED Obsidian Glass", "Midnight Void Blue", "Deep Glass Slate"};
+            new org.telegram.ui.ActionBar.AlertDialog.Builder(getParentActivity())
+                    .setTitle("App Background Style")
+                    .setItems(_bgs, (dialog, which) -> {
+                        org.telegram.messenger.MessagesController.getGlobalMainSettings().edit().putInt("tgpro_bg_style", which).apply();
+                        if (listView != null && listView.adapter != null) { listView.adapter.update(true); }
+                        if (parentLayout != null) { parentLayout.rebuildAllFragmentViews(false, false); }
+                        android.widget.Toast.makeText(getParentActivity(), "Background: " + _bgs[which], android.widget.Toast.LENGTH_SHORT).show();
+                    })
+                    .show();
+        } else if (id == wallpaperRow) {
+            presentFragment(new org.telegram.ui.WallpapersListActivity(0));
         } else if (id == appearanceRow) {
             presentFragment(new NekoAppearanceSettingsActivity());
         } else if (id == passcodeRow) {

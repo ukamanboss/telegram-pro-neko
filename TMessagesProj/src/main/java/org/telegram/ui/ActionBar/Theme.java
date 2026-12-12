@@ -8853,6 +8853,14 @@ public class Theme {
     }
 
     public static int getColor(int key, boolean[] isDefault, boolean ignoreAnimation) {
+        int _bgStyle = org.telegram.messenger.MessagesController.getGlobalMainSettings().getInt("tgpro_bg_style", 1);
+        if (_bgStyle > 0 && isCurrentThemeDark()) {
+            if (key == key_windowBackgroundWhite) {
+                return _bgStyle == 1 ? 0xFF05070E : (_bgStyle == 2 ? 0xFF080D1C : 0xFF0E131D);
+            } else if (key == key_windowBackgroundGray) {
+                return _bgStyle == 1 ? 0xFF0B101E : (_bgStyle == 2 ? 0xFF101930 : 0xFF161D2B);
+            }
+        }
         if (SharedConfig.compactMode) {
             // compact mode swaps some message colors for its own keys, see getCompactColor
             final Integer compactColor = getCompactColor(key, null);
