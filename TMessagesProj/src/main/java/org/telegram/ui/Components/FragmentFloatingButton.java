@@ -197,8 +197,19 @@ public class FragmentFloatingButton extends FrameLayout implements FactorAnimato
                 imageView.setColorFilter(iconColor, PorterDuff.Mode.SRC_IN);
             }
             progressView.setProgressColor(Theme.getColor(Theme.key_chats_actionIcon, resourcesProvider));
-            final int color = Theme.getColor(Theme.key_featuredStickers_addButton, resourcesProvider);
+            int _fabMode = org.telegram.messenger.LiteMode.getTgProAnimMode();
+            int _rawFab = Theme.getColor(Theme.key_featuredStickers_addButton, resourcesProvider);
+            final int color = _fabMode == 2 ? androidx.core.graphics.ColorUtils.setAlphaComponent(_rawFab, 176) : (_fabMode == 1 ? androidx.core.graphics.ColorUtils.setAlphaComponent(_rawFab, 196) : androidx.core.graphics.ColorUtils.setAlphaComponent(_rawFab, 228));
             final int pressedColor = Theme.getColor(Theme.key_featuredStickers_addButtonPressed, resourcesProvider);
+            if (android.os.Build.VERSION.SDK_INT >= 23) {
+                android.graphics.drawable.GradientDrawable tgpro_fab_glass = new android.graphics.drawable.GradientDrawable(
+                        android.graphics.drawable.GradientDrawable.Orientation.TOP_BOTTOM,
+                        _fabMode == 2 ? new int[]{0x4CFFFFFF, 0x0AFFFFFF, 0x24FFFFFF} : (_fabMode == 1 ? new int[]{0x34FFFFFF, 0x06FFFFFF, 0x16FFFFFF} : new int[]{0x1EFFFFFF, 0x00FFFFFF, 0x0EFFFFFF})
+                );
+                tgpro_fab_glass.setCornerRadius(dp(22));
+                tgpro_fab_glass.setStroke(dp(_fabMode == 2 ? 1.35f : 1.0f), _fabMode == 2 ? 0x88FFFFFF : (_fabMode == 1 ? 0x62FFFFFF : 0x3CFFFFFF));
+                setForeground(new android.graphics.drawable.InsetDrawable(tgpro_fab_glass, dp(6)));
+            }
             if (recolorBackground) {
                 if (color != themedBackgroundColor || pressedColor != themedBackgroundPressedColor) {
                     themedBackgroundColor = color;

@@ -852,7 +852,7 @@ public class FilterTabsView extends FrameLayout {
 
     private boolean invalidated;
 
-    private final CubicBezierInterpolator interpolator = CubicBezierInterpolator.EASE_OUT_QUINT;
+    private final CubicBezierInterpolator interpolator = new CubicBezierInterpolator(0.22, 1.18, 0.36, 1.0);
 
     private final SparseIntArray positionToId = new SparseIntArray(5);
     private final SparseIntArray positionToStableId = new SparseIntArray(5);
@@ -1664,7 +1664,10 @@ public class FilterTabsView extends FrameLayout {
 
             final int y = listView.getTop() + listView.getMeasuredHeight() / 2 - dp(14);
             selectorDrawable.setBounds((int) (indicatorX - dp(TAB_INTERNAL_PADDING) - add), y, (int) (indicatorX + indicatorWidth + dp(TAB_INTERNAL_PADDING) + add), y + dp(28));
-            selectorDrawable.setAlpha(31);
+            int tgpro_folder_glass = org.telegram.messenger.LiteMode.getTgProAnimMode();
+            boolean _fDark = org.telegram.ui.ActionBar.Theme.isCurrentThemeDark();
+            selectorDrawable.setStroke(dp(tgpro_folder_glass == 2 ? 1.25f : 1.0f), _fDark ? (tgpro_folder_glass == 2 ? 0xD0FFFFFF : 0x90FFFFFF) : 0x50000000);
+            selectorDrawable.setAlpha(tgpro_folder_glass == 2 ? 74 : (tgpro_folder_glass == 1 ? 58 : 44));
             selectorDrawable.draw(canvas);
             canvas.restore();
         }

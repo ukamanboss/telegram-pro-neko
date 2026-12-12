@@ -45,7 +45,17 @@ public class GlassTabsView extends FrameLayout {
     private final Paint lensPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
 
     protected void setLensColor(int lensBackgroundColor, int lensForegroundColor) {
-        lensPaint.setColor(lensBackgroundColor);
+        int _lm = org.telegram.messenger.LiteMode.getTgProAnimMode();
+        boolean _dk = org.telegram.ui.ActionBar.Theme.isCurrentThemeDark();
+        if (_lm == 2) {
+            int _b = androidx.core.graphics.ColorUtils.blendARGB(lensBackgroundColor, _dk ? 0xFFFFFFFF : 0xFF000000, _dk ? 0.18f : 0.06f);
+            lensPaint.setColor(androidx.core.graphics.ColorUtils.setAlphaComponent(_b, Math.min(255, Math.max(android.graphics.Color.alpha(lensBackgroundColor), 84))));
+        } else if (_lm == 1) {
+            int _b = androidx.core.graphics.ColorUtils.blendARGB(lensBackgroundColor, _dk ? 0xFFFFFFFF : 0xFF000000, _dk ? 0.12f : 0.04f);
+            lensPaint.setColor(androidx.core.graphics.ColorUtils.setAlphaComponent(_b, Math.min(255, Math.max(android.graphics.Color.alpha(lensBackgroundColor), 66))));
+        } else {
+            lensPaint.setColor(lensBackgroundColor);
+        }
     }
 
     protected void setLensBounds(int l, int t, int r, int b) {
@@ -59,7 +69,8 @@ public class GlassTabsView extends FrameLayout {
     }
 
     private void checkBounds() {
-        int i = dp(7f * lensVisibility);
+        int _tm = org.telegram.messenger.LiteMode.getTgProAnimMode();
+        int i = dp((_tm == 2 ? 9.5f : (_tm == 1 ? 8.0f : 5.5f)) * lensVisibility);
         lensBoundsForeground.set(lensBounds);
         lensBoundsForeground.inset(-i, -i);
     }

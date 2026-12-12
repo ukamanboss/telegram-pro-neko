@@ -2193,6 +2193,17 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
             countryButtonLinearLayout.addView(chevronRight, LayoutHelper.createLinearRelatively(24, 24, 0, 0, 0, 14, 0));
 
             countryOutlineView = new OutlineTextContainerView(context);
+            {
+                int _lMode = org.telegram.messenger.LiteMode.getTgProAnimMode();
+                boolean _lDark = org.telegram.ui.ActionBar.Theme.isCurrentThemeDark();
+                android.graphics.drawable.GradientDrawable tgpro_login_glass = new android.graphics.drawable.GradientDrawable(
+                        android.graphics.drawable.GradientDrawable.Orientation.TOP_BOTTOM,
+                        _lDark ? new int[]{_lMode == 2 ? 0x2CFFFFFF : 0x1EFFFFFF, 0x10FFFFFF} : new int[]{0xB8FFFFFF, 0x88FFFFFF}
+                );
+                tgpro_login_glass.setCornerRadius(org.telegram.messenger.AndroidUtilities.dp(14));
+                tgpro_login_glass.setStroke(org.telegram.messenger.AndroidUtilities.dp(_lMode == 2 ? 1.25f : 1.0f), _lDark ? (_lMode == 2 ? 0x66FFFFFF : 0x42FFFFFF) : 0x44000000);
+                countryOutlineView.setBackground(tgpro_login_glass);
+            }
             countryOutlineView.setText(getString(R.string.Country));
             countryOutlineView.addView(countryButtonLinearLayout, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT, Gravity.TOP, 0, 0, 0, 0));
             countryOutlineView.setForceUseCenter(true);
@@ -2215,6 +2226,17 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
             linearLayout.setOrientation(HORIZONTAL);
 
             phoneOutlineView = new OutlineTextContainerView(context);
+            {
+                int _lMode = org.telegram.messenger.LiteMode.getTgProAnimMode();
+                boolean _lDark = org.telegram.ui.ActionBar.Theme.isCurrentThemeDark();
+                android.graphics.drawable.GradientDrawable tgpro_login_glass = new android.graphics.drawable.GradientDrawable(
+                        android.graphics.drawable.GradientDrawable.Orientation.TOP_BOTTOM,
+                        _lDark ? new int[]{_lMode == 2 ? 0x2CFFFFFF : 0x1EFFFFFF, 0x10FFFFFF} : new int[]{0xB8FFFFFF, 0x88FFFFFF}
+                );
+                tgpro_login_glass.setCornerRadius(org.telegram.messenger.AndroidUtilities.dp(14));
+                tgpro_login_glass.setStroke(org.telegram.messenger.AndroidUtilities.dp(_lMode == 2 ? 1.25f : 1.0f), _lDark ? (_lMode == 2 ? 0x66FFFFFF : 0x42FFFFFF) : 0x44000000);
+                phoneOutlineView.setBackground(tgpro_login_glass);
+            }
             phoneOutlineView.addView(linearLayout, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, Gravity.CENTER_VERTICAL, 16, 8, 16, 8));
             phoneOutlineView.setText(getString(R.string.PhoneNumber));
             addView(phoneOutlineView, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, 58, 16, 8, 16, 8));
