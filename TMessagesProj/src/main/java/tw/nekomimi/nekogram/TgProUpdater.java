@@ -123,11 +123,11 @@ public class TgProUpdater {
 
     private static int parseBuildNumber(String tag) {
         if (tag == null) return 0;
-        Matcher m = Pattern.compile("-b(\d+)").matcher(tag);
+        Matcher m = Pattern.compile("-b(\\d+)").matcher(tag);
         if (m.find()) {
             try { return Integer.parseInt(m.group(1)); } catch (Throwable ignore) {}
         }
-        Matcher m2 = Pattern.compile("(\d+)$").matcher(tag);
+        Matcher m2 = Pattern.compile("(\\d+)$").matcher(tag);
         if (m2.find()) {
             try { return Integer.parseInt(m2.group(1)); } catch (Throwable ignore) {}
         }

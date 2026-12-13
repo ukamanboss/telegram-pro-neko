@@ -463,6 +463,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
         flagSecureReason.attach();
 
         super.onCreate(savedInstanceState);
+        /* tgpro_auto_launch_check */ org.telegram.messenger.AndroidUtilities.runOnUIThread(() -> tw.nekomimi.nekogram.TgProUpdater.check(this, false), 2500);
         if (Build.VERSION.SDK_INT >= 24) {
             AndroidUtilities.isInMultiwindow = isInMultiWindowMode();
         }

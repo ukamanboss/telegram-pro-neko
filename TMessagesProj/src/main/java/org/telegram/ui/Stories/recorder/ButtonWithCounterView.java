@@ -208,6 +208,19 @@ public class ButtonWithCounterView extends FrameLayout implements Loadable, Them
         if (!customBackgroundColor) {
             backgroundColor = Theme.getColor(neutral ? Theme.key_buttonNeutral : Theme.key_featuredStickers_addButton, resourcesProvider);
         }
+        int tgpro_btn_glass = org.telegram.messenger.LiteMode.getTgProAnimMode();
+        if (filled && tgpro_btn_glass >= 1) {
+            backgroundColor = androidx.core.graphics.ColorUtils.setAlphaComponent(backgroundColor, tgpro_btn_glass == 2 ? 174 : 210);
+            if (android.os.Build.VERSION.SDK_INT >= 23) {
+                android.graphics.drawable.GradientDrawable _bcGlass = new android.graphics.drawable.GradientDrawable(
+                        android.graphics.drawable.GradientDrawable.Orientation.TOP_BOTTOM,
+                        tgpro_btn_glass == 2 ? new int[]{0x4CE8F4FF, 0x0AFFFFFF, 0x22E0F0FF} : new int[]{0x2CE8F4FF, 0x04FFFFFF, 0x14E0F0FF}
+                );
+                _bcGlass.setCornerRadius(org.telegram.messenger.AndroidUtilities.dp(12));
+                _bcGlass.setStroke(org.telegram.messenger.AndroidUtilities.dp(tgpro_btn_glass == 2 ? 1.15f : 0.85f), tgpro_btn_glass == 2 ? 0x86E8F4FF : 0x54E8F4FF);
+                setForeground(_bcGlass);
+            }
+        }
         if (!customTextColor) {
             final int key = textColorKey >= 0 ? textColorKey : filled ? (neutral ? Theme.key_buttonNeutralText : Theme.key_featuredStickers_buttonText) : Theme.key_featuredStickers_addButton;
             text.setTextColor(Theme.getColor(key, resourcesProvider));
