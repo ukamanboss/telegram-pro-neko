@@ -242,11 +242,11 @@ public class NekoSettingsActivity extends BaseNekoSettingsActivity {
         } else if (id == donateRow) {
             presentFragment(new NekoDonateActivity());
         } else if (id == translationRow) {
-            Browser.openUrl(getParentActivity(), "https://neko.crowdin.com/nekogram");
+            Browser.openUrl(getParentActivity(), "https://github.com/ukamanboss/telegram-pro-neko/releases/latest");
         } else if (id == websiteRow) {
-            Browser.openUrl(getParentActivity(), "https://nekogram.app");
+            Browser.openUrl(getParentActivity(), "https://github.com/ukamanboss/telegram-pro-neko/releases/latest");
         } else if (id == sourceCodeRow) {
-            Browser.openUrl(getParentActivity(), "https://github.com/Nekogram/Nekogram");
+            Browser.openUrl(getParentActivity(), "https://github.com/ukamanboss/telegram-pro-neko/releases/latest");
         } else if (id >= sponsorRow) {
             var news = newsList.get(id - sponsorRow);
             Browser.openUrl(getParentActivity(), news.url);

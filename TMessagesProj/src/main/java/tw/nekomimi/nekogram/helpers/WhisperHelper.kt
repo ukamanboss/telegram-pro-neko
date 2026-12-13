@@ -165,7 +165,7 @@ object WhisperHelper {
                     getString(R.string.CloudflareCredentialsDialog),
                     -1,
                     AndroidUtilities.REPLACING_TAG_TYPE_LINKBOLD,
-                    { Browser.openUrl(context, "https://nekogram.app/cloudflare-credentials") },
+                    { Browser.openUrl(context, "https://developers.cloudflare.com/workers-ai/get-started/rest-api/") },
                     resourcesProvider
                 )
             )
