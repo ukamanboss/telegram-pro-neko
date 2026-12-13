@@ -283,9 +283,21 @@ public class FragmentSearchField extends FrameLayout implements FactorAnimator.T
                     _sdk ? (_sm == 2 ? new int[]{0x2EFFFFFF, 0x0EFFFFFF, 0x1AFFFFFF} : (_sm == 1 ? new int[]{0x20FFFFFF, 0x0AFFFFFF, 0x12FFFFFF} : new int[]{0x14FFFFFF, 0x06FFFFFF, 0x0CFFFFFF}))
                          : new int[]{0x96FFFFFF, 0x58FFFFFF}
             );
-            tgpro_search_glass.setCornerRadius(org.telegram.messenger.AndroidUtilities.dp(22));
+            tgpro_search_glass.setCornerRadius(org.telegram.messenger.AndroidUtilities.dp(20));
             tgpro_search_glass.setStroke(org.telegram.messenger.AndroidUtilities.dp(_sm == 2 ? 1.15f : 0.9f), _sdk ? (_sm == 2 ? 0x62FFFFFF : (_sm == 1 ? 0x42FFFFFF : 0x26FFFFFF)) : 0x55000000);
-            setForeground(tgpro_search_glass);
+            setForeground(new android.graphics.drawable.DrawableWrapper(tgpro_search_glass) {
+                @Override
+                public void draw(@androidx.annotation.NonNull android.graphics.Canvas canvas) {
+                    android.graphics.Rect _b = getBounds();
+                    tgpro_search_glass.setBounds(
+                            _b.left + getPaddingLeft(),
+                            _b.top + getPaddingTop(),
+                            _b.right - getPaddingRight(),
+                            _b.bottom - getPaddingBottom()
+                    );
+                    tgpro_search_glass.draw(canvas);
+                }
+            });
         }
         final boolean isDark = resourcesProvider != null ? resourcesProvider.isDark() : Theme.isCurrentThemeDark();
         bg = isSectionBackground ?

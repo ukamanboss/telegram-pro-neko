@@ -366,17 +366,17 @@ public class MainTabsLayout extends AnimatedLinearLayout implements ItemOptions.
 
     {
         selectedTabPositionOffsetX.setSpring(new SpringForce(1)
-            .setStiffness(340f)
-            .setDampingRatio(0.50f));
+            .setStiffness(410f)
+            .setDampingRatio(0.65f));
         scaleX.setSpring(new SpringForce(1f)
-            .setStiffness(185f)
-            .setDampingRatio(0.27f));
+            .setStiffness(225f)
+            .setDampingRatio(0.40f));
         scaleY.setSpring(new SpringForce(1f)
-            .setStiffness(185f)
-            .setDampingRatio(0.27f));
+            .setStiffness(225f)
+            .setDampingRatio(0.40f));
         selectedTabPositionX.setSpring(new SpringForce(1f)
-            .setStiffness(340f)
-            .setDampingRatio(0.50f));
+            .setStiffness(410f)
+            .setDampingRatio(0.65f));
     }
 
     private float animatedLongSelectedViewCenterX;

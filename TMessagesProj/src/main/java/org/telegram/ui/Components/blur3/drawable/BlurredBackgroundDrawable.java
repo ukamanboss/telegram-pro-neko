@@ -332,13 +332,13 @@ public class BlurredBackgroundDrawable extends GlassDrawable implements Theme.Co
         boolean _tgDark = org.telegram.ui.ActionBar.Theme.isCurrentThemeDark();
         int _tgAccent = org.telegram.ui.ActionBar.Theme.getColor(org.telegram.ui.ActionBar.Theme.key_chats_actionBackground);
         if (tgProMode_colors == 2) {
-            strokeColorTop = _tgDark ? 0x7AFFFFFF : 0xCCFFFFFF;
-            strokeColorBottom = _tgDark ? 0x38FFFFFF : 0x66FFFFFF;
+            strokeColorTop = _tgDark ? 0x66E8F4FF : 0xC4FFFFFF;
+            strokeColorBottom = _tgDark ? 0x2EE0F0FF : 0x5AFFFFFF;
         } else if (tgProMode_colors == 1) {
             int _blendedMid = androidx.core.graphics.ColorUtils.blendARGB(backgroundColor, _tgAccent, 0.10f);
             backgroundColor = androidx.core.graphics.ColorUtils.setAlphaComponent(_blendedMid, Math.min(android.graphics.Color.alpha(backgroundColor), 148));
-            strokeColorTop = _tgDark ? 0x62FFFFFF : 0xB8FFFFFF;
-            strokeColorBottom = _tgDark ? 0x2CFFFFFF : 0x52FFFFFF;
+            strokeColorTop = _tgDark ? 0x54E8F4FF : 0xB0FFFFFF;
+            strokeColorBottom = _tgDark ? 0x24E0F0FF : 0x48FFFFFF;
         } else {
             int _blendedLow = androidx.core.graphics.ColorUtils.blendARGB(backgroundColor, _tgAccent, 0.07f);
             backgroundColor = androidx.core.graphics.ColorUtils.setAlphaComponent(_blendedLow, Math.min(android.graphics.Color.alpha(backgroundColor), 226));

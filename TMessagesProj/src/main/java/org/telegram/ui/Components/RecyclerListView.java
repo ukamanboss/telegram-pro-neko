@@ -3715,6 +3715,8 @@ public class RecyclerListView extends RecyclerView implements IBlur3Capture {
 
     private android.graphics.Paint tgProCardRimPaint;
     private android.graphics.Paint tgProCardSheenPaint;
+    private android.graphics.LinearGradient tgProCardSheenShader;
+    private final android.graphics.Matrix tgProCardMatrix = new android.graphics.Matrix();
     private android.graphics.Path tgProCardPath;
     private final android.graphics.RectF tgProCardRect = new android.graphics.RectF();
     private final float[] tgProCardRadii = new float[8];
@@ -3742,14 +3744,18 @@ public class RecyclerListView extends RecyclerView implements IBlur3Capture {
             tgProCardPath.reset();
             tgProCardPath.addRoundRect(tgProCardRect, tgProCardRadii, android.graphics.Path.Direction.CW);
             if (_cm == 2 && _dk) {
-                int _shAlpha = Math.round(22 * Math.min(1f, alpha));
-                tgProCardSheenPaint.setShader(new android.graphics.LinearGradient(
-                        tgProCardRect.left, tgProCardRect.top,
-                        tgProCardRect.left, tgProCardRect.top + org.telegram.messenger.AndroidUtilities.dpf2(26f),
-                        androidx.core.graphics.ColorUtils.setAlphaComponent(0xFFFFFFFF, _shAlpha),
-                        0x00FFFFFF,
-                        android.graphics.Shader.TileMode.CLAMP
-                ));
+                if (tgProCardSheenShader == null) {
+                    tgProCardSheenShader = new android.graphics.LinearGradient(
+                            0f, 0f, 0f, 1f,
+                            0x22E8F4FF, 0x00FFFFFF,
+                            android.graphics.Shader.TileMode.CLAMP
+                    );
+                    tgProCardSheenPaint.setShader(tgProCardSheenShader);
+                }
+                tgProCardMatrix.setScale(1f, org.telegram.messenger.AndroidUtilities.dpf2(28f));
+                tgProCardMatrix.postTranslate(0f, tgProCardRect.top);
+                tgProCardSheenShader.setLocalMatrix(tgProCardMatrix);
+                tgProCardSheenPaint.setAlpha(Math.round(255 * Math.min(1f, alpha)));
                 canvas.drawPath(tgProCardPath, tgProCardSheenPaint);
             }
             canvas.drawPath(tgProCardPath, tgProCardRimPaint);

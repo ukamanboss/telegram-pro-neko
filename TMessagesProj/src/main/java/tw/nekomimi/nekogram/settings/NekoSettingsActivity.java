@@ -51,6 +51,7 @@ public class NekoSettingsActivity extends BaseNekoSettingsActivity {
     private final int animPresetRow = rowId++;
     private final int bgStyleRow = rowId++;
     private final int wallpaperRow = rowId++;
+    private final int tgProUpdateRow = rowId++;
     private final int chatRow = rowId++;
     private final int passcodeRow = rowId++;
     private final int experimentRow = rowId++;
@@ -163,7 +164,7 @@ public class NekoSettingsActivity extends BaseNekoSettingsActivity {
 
         items.add(UItem.asButton(generalRow, R.drawable.msg_media, LocaleController.getString(R.string.General)).slug("general"));
         items.add(UItem.asButton(appearanceRow, R.drawable.msg_theme, LocaleController.getString(R.string.ChangeChannelNameColor2)).slug("appearance"));
-        String[] _animModes = new String[]{"Low-End (Feather Acrylic)", "Mid-Range (Frosted Glass)", "High-End (Max Liquid Glass)"};
+        String[] _animModes = new String[]{"Low-End (Feather Acrylic)", "Mid-Range (HyperOS Frosted)", "High-End (HyperOS Liquid Glass)"};
         int _curAnim = org.telegram.messenger.LiteMode.getTgProAnimMode();
         if (_curAnim < 0 || _curAnim > 2) _curAnim = 2;
         items.add(UItem.asButtonSubtext(animPresetRow, R.drawable.msg_fave, "Device Animation Mode", _animModes[_curAnim]).slug("anim_preset"));
@@ -172,6 +173,7 @@ public class NekoSettingsActivity extends BaseNekoSettingsActivity {
         if (_curBg < 0 || _curBg > 3) _curBg = 1;
         items.add(UItem.asButtonSubtext(bgStyleRow, R.drawable.msg_theme, "App Background Style", _bgStyles[_curBg]).slug("bg_style"));
         items.add(UItem.asButtonSubtext(wallpaperRow, R.drawable.msg_photos, "Custom Chat Wallpaper", "Pick gallery photo or gradient").slug("chat_wallpaper"));
+        items.add(UItem.asButtonSubtext(tgProUpdateRow, R.drawable.msg_download, "Check for Updates", "Build #" + tw.nekomimi.nekogram.TgProUpdater.BUILD_NUMBER + " • Auto-fetch ON").slug("tgpro_update"));
         items.add(UItem.asButton(chatRow, R.drawable.msg_discussion, LocaleController.getString(R.string.Chat)).slug("chat"));
         if (!PasscodeHelper.isSettingsHidden()) {
             items.add(UItem.asButton(passcodeRow, R.drawable.msg_secret, LocaleController.getString(R.string.PasscodeNeko)).slug("passcode"));
@@ -200,7 +202,7 @@ public class NekoSettingsActivity extends BaseNekoSettingsActivity {
         } else if (id == generalRow) {
             presentFragment(new NekoGeneralSettingsActivity());
         } else if (id == animPresetRow) {
-            String[] _modes = new String[]{"Low-End (Feather Acrylic)", "Mid-Range (Frosted Glass)", "High-End (Max Liquid Glass)"};
+            String[] _modes = new String[]{"Low-End (Feather Acrylic)", "Mid-Range (HyperOS Frosted)", "High-End (HyperOS Liquid Glass)"};
             new org.telegram.ui.ActionBar.AlertDialog.Builder(getParentActivity())
                     .setTitle("Device Animation Mode")
                     .setItems(_modes, (dialog, which) -> {
@@ -223,6 +225,8 @@ public class NekoSettingsActivity extends BaseNekoSettingsActivity {
                         android.widget.Toast.makeText(getParentActivity(), "Background: " + _bgs[which], android.widget.Toast.LENGTH_SHORT).show();
                     })
                     .show();
+        } else if (id == tgProUpdateRow) {
+            tw.nekomimi.nekogram.TgProUpdater.check(getParentActivity(), true);
         } else if (id == wallpaperRow) {
             presentFragment(new org.telegram.ui.WallpapersListActivity(0));
         } else if (id == appearanceRow) {

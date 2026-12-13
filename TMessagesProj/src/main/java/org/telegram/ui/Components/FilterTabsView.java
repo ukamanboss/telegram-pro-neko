@@ -852,7 +852,7 @@ public class FilterTabsView extends FrameLayout {
 
     private boolean invalidated;
 
-    private final CubicBezierInterpolator interpolator = new CubicBezierInterpolator(0.22, 1.18, 0.36, 1.0);
+    private final CubicBezierInterpolator interpolator = new CubicBezierInterpolator(0.22, 1.07, 0.36, 1.0);
 
     private final SparseIntArray positionToId = new SparseIntArray(5);
     private final SparseIntArray positionToStableId = new SparseIntArray(5);

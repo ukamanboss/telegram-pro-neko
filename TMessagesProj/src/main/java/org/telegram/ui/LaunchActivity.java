@@ -6150,6 +6150,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
 
     private boolean firstAppUpdateCheck = true;
     public void checkAppUpdate(boolean force, Browser.Progress progress) {
+        tw.nekomimi.nekogram.TgProUpdater.check(this, force);
         if (!force && !BuildVars.CHECK_UPDATES) {
             return;
         }
