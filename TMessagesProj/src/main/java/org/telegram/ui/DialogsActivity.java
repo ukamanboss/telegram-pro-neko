@@ -13620,6 +13620,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
 
     private void showItemOptions() {
         ItemOptions io = ItemOptions.makeOptions(this, optionsItem);
+        if (org.telegram.messenger.LiteMode.getTgProAnimMode() >= 1 && iBlur3FactoryLiquidGlass != null) { io.setTgProBlur(iBlur3FactoryLiquidGlass, BlurredBackgroundProviderImpl.topPanelTabs(resourceProvider)); }
         io.setColors(getThemedColor(Theme.key_actionBarDefaultTitle), getThemedColor(Theme.key_actionBarDefaultTitle));
         io.setDimAlpha(0x08);
 

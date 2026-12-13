@@ -3011,4 +3011,14 @@ public class ItemOptions {
             dimView.bringToFront();
         }
     }
+
+    public ItemOptions setTgProBlur(org.telegram.ui.Components.blur3.BlurredBackgroundDrawableViewFactory factory, org.telegram.ui.Components.blur3.drawable.color.BlurredBackgroundColorProvider provider) {
+        if (factory != null && provider != null && lastLayout instanceof org.telegram.ui.ActionBar.ActionBarPopupWindow.ActionBarPopupWindowLayout) {
+            org.telegram.ui.ActionBar.ActionBarPopupWindow.ActionBarPopupWindowLayout _pl = (org.telegram.ui.ActionBar.ActionBarPopupWindow.ActionBarPopupWindowLayout) lastLayout;
+            org.telegram.ui.Components.blur3.drawable.BlurredBackgroundDrawable _bd = factory.create(_pl, provider, true);
+            _bd.setRadius(org.telegram.messenger.AndroidUtilities.dp(12));
+            _pl.setBackgroundDrawable(_bd);
+        }
+        return this;
+    }
 }

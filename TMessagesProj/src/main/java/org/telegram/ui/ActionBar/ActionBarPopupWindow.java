@@ -391,9 +391,13 @@ public class ActionBarPopupWindow extends PopupWindow {
         public void setBackgroundDrawable(Drawable drawable) {
             backgroundColor = Color.WHITE;
             backgroundDrawable = drawable;
-            if (backgroundDrawable != null && !(backgroundDrawable instanceof org.telegram.ui.Components.blur3.drawable.BlurredBackgroundDrawable)) {
+            if (backgroundDrawable instanceof org.telegram.ui.Components.blur3.drawable.BlurredBackgroundDrawable) {
+                if (android.os.Build.VERSION.SDK_INT >= 23) {
+                    setForeground(null);
+                }
+            } else if (backgroundDrawable != null) {
                 int _pm3 = org.telegram.messenger.LiteMode.getTgProAnimMode();
-                backgroundDrawable.setAlpha(_pm3 == 2 ? 168 : (_pm3 == 1 ? 206 : 242));
+                backgroundDrawable.setAlpha(_pm3 == 2 ? 156 : (_pm3 == 1 ? 198 : 240));
             }
             if (backgroundDrawable != null) {
                 backgroundDrawable.getPadding(bgPaddings);
