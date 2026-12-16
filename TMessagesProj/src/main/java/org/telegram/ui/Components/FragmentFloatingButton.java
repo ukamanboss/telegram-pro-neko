@@ -216,10 +216,10 @@ public class FragmentFloatingButton extends FrameLayout implements FactorAnimato
             if (android.os.Build.VERSION.SDK_INT >= 23) {
                 android.graphics.drawable.GradientDrawable tgpro_fab_glass = new android.graphics.drawable.GradientDrawable(
                         android.graphics.drawable.GradientDrawable.Orientation.TOP_BOTTOM,
-                        _fabMode == 2 ? new int[]{0x4CFFFFFF, 0x0AFFFFFF, 0x24FFFFFF} : (_fabMode == 1 ? new int[]{0x34FFFFFF, 0x06FFFFFF, 0x16FFFFFF} : new int[]{0x1EFFFFFF, 0x00FFFFFF, 0x0EFFFFFF})
+                        _fabMode == 2 ? new int[]{0x26FFFFFF, 0x04FFFFFF, 0x12FFFFFF} : (_fabMode == 1 ? new int[]{0x34FFFFFF, 0x06FFFFFF, 0x16FFFFFF} : new int[]{0x1EFFFFFF, 0x00FFFFFF, 0x0EFFFFFF})
                 );
                 tgpro_fab_glass.setCornerRadius(dp(22));
-                tgpro_fab_glass.setStroke(dp(_fabMode == 2 ? 1.35f : 1.0f), _fabMode == 2 ? 0x88FFFFFF : (_fabMode == 1 ? 0x62FFFFFF : 0x3CFFFFFF));
+                tgpro_fab_glass.setStroke(dp(_fabMode == 2 ? 0.95f : 0.8f), _fabMode == 2 ? 0x58FFFFFF : (_fabMode == 1 ? 0x62FFFFFF : 0x3CFFFFFF));
                 setForeground(new android.graphics.drawable.InsetDrawable(tgpro_fab_glass, dp(6)));
             }
             if (recolorBackground) {

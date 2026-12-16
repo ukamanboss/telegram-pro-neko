@@ -30,27 +30,28 @@ half4 main(in float2 fragCoord) {
   half sdX = sdfRect(p + half2(1.0, 0.0), radius);
   half sdY = sdfRect(p + half2(0.0, 1.0), radius);
 
-  // HarmonyOS / HyperOS silky curved optical dome (wide velvet bevel + fast GPU math)
-  half effThick = max(thickness * 1.48, 0.001);
+  // Tight water-drop convex meniscus: crystal-clear center + steep edge magnification & bend
+  half effThick = max(thickness * 1.18, 0.001);
   half edgeT = clamp((effThick + sd) / effThick, 0.0, 1.0);
-  half edgeCurve = edgeT * edgeT;
+  half edgeSq = edgeT * edgeT;
+  half edgeCurve = edgeSq * edgeT;
   half n_cos = edgeT;
-  half n_sin = sqrt(max(1.0 - edgeCurve, 0.0));
+  half n_sin = sqrt(max(1.0 - edgeSq, 0.0));
   half3 normal = normalize(half3((sdX - sdRaw) * n_cos, (sdY - sdRaw) * n_cos, n_sin));
 
   half3 refract_vec = refract(half3(0.0, 0.0, -1.0), normal, 1.0 / refract_index);
   half h = sd < -effThick ? effThick : sqrt(max(sd * (-2.0 * effThick - sd), 0.0));
-  half refract_length = (h + 8.6 * effThick) / max(-refract_vec.z, 0.001);
+  half refract_length = (h + 10.6 * effThick) / max(-refract_vec.z, 0.001);
 
-  // Smooth satin magnification + organic bevel flow
-  half2 centerZoom = -p * (0.026 * (1.0 - edgeCurve));
-  half2 disp = refract_vec.xy * refract_length * (refract_intensity * (1.12 + 0.30 * edgeCurve)) + centerZoom;
+  // Crisp optical water-drop magnification + dramatic curved rim refraction
+  half2 centerZoom = -p * (0.042 * (1.0 - edgeCurve));
+  half2 disp = refract_vec.xy * refract_length * (refract_intensity * (1.42 + 0.56 * edgeCurve)) + centerZoom;
 
   half2 minBound = center - size + 0.5;
   half2 maxBound = center + size - 0.5;
 
-  // Subtle pearlescent edge dispersion (silky, zero harsh artifacts)
-  half edgeSplit = 0.075 * edgeCurve;
+  // Prismatic RGB dispersion strictly on the curved meniscus edge
+  half edgeSplit = 0.13 * edgeCurve;
   half2 uvR = clamp(uv + disp * (1.0 + edgeSplit), minBound, maxBound);
   half2 uvG = clamp(uv + disp,                     minBound, maxBound);
   half2 uvB = clamp(uv + disp * (1.0 - edgeSplit), minBound, maxBound);
@@ -60,33 +61,35 @@ half4 main(in float2 fragCoord) {
   half4 sB = img.eval(uvB);
   half4 glass = half4(sR.r, sG.g, sB.b, sG.a);
 
-  // HyperOS / HarmonyOS luminous color vibrancy
+  // Vivid crystal clarity (no washed-out fog)
   half luma = dot(glass.rgb, half3(0.299, 0.587, 0.114));
-  glass.rgb = clamp(mix(half3(luma), glass.rgb, 1.24), 0.0, glass.a);
+  glass.rgb = clamp(mix(half3(luma), glass.rgb, 1.28), 0.0, glass.a);
 
-  // Satin translucent base tint
-  half4 satinFg = half4(foreground_color_premultiplied) * 0.78;
-  half4 base = srcOver(satinFg, glass);
+  // Ultra-clean dark obsidian translucency (eliminates cloudy white tint)
+  half4 clearFg = half4(foreground_color_premultiplied) * 0.54;
+  half4 base = srcOver(clearFg, glass);
 
-  // Soft HarmonyOS ambient halo + velvety top-left specular bloom (zero pow() calls)
-  half3 ambientTint = mix(half3(0.95, 0.98, 1.0), normalize(glass.rgb + half3(0.14)), 0.48);
-  half softRim = edgeT * (0.55 + 0.45 * edgeT);
-  half velvetEdge = smoothstep(-3.4, 0.0, sd) * 0.24;
-  half innerBloom = smoothstep(-8.0, -1.5, sd) * 0.07;
+  // Deep obsidian inner edge shadow + razor-thin 1.5px glass rim (zero milky inner glow)
+  half innerDark = smoothstep(-5.0, -1.4, sd) * (1.0 - smoothstep(-1.4, 0.0, sd)) * 0.15;
+  half hairline = smoothstep(-1.55, -0.15, sd) * 0.28;
 
-  half3 lightDir = normalize(half3(-0.42, -0.82, 0.39));
-  half3 bounceDir = normalize(half3(0.42, 0.82, 0.39));
+  // Sharp directional water-drop specular crescents (fast x^8, zero pow())
+  half3 lightDir = normalize(half3(-0.48, -0.80, 0.36));
+  half3 bounceDir = normalize(half3(0.48, 0.80, 0.36));
 
   half ndl1 = max(dot(normal, lightDir), 0.0);
-  half ndl1_2 = ndl1 * ndl1;
-  half specTop = ndl1_2 * ndl1_2 * softRim;
+  half n1_2 = ndl1 * ndl1;
+  half n1_4 = n1_2 * n1_2;
+  half specTop = n1_4 * n1_4 * edgeSq;
 
   half ndl2 = max(dot(normal, bounceDir), 0.0);
-  half ndl2_2 = ndl2 * ndl2;
-  half specBot = ndl2_2 * ndl2_2 * softRim * 0.48;
+  half n2_2 = ndl2 * ndl2;
+  half n2_4 = n2_2 * n2_2;
+  half specBot = n2_4 * n2_4 * edgeSq * 0.55;
 
-  half halo = (specTop * 0.56 + specBot + softRim * 0.16 + velvetEdge + innerBloom) * base.a;
-  base.rgb = clamp(base.rgb + ambientTint * clamp(halo, 0.0, 0.72), 0.0, base.a);
+  half3 specColor = mix(half3(1.0), normalize(glass.rgb + half3(0.12)), 0.32);
+  half specAmt = clamp((specTop * 0.72 + specBot + hairline) * base.a, 0.0, 0.78);
+  base.rgb = clamp(base.rgb - half3(innerDark * base.a) + specColor * specAmt, 0.0, base.a);
 
   return base;
 }

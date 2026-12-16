@@ -48,11 +48,11 @@ public class GlassTabsView extends FrameLayout {
         int _lm = org.telegram.messenger.LiteMode.getTgProAnimMode();
         boolean _dk = org.telegram.ui.ActionBar.Theme.isCurrentThemeDark();
         if (_lm == 2) {
-            int _b = androidx.core.graphics.ColorUtils.blendARGB(lensBackgroundColor, _dk ? 0xFFFFFFFF : 0xFF000000, _dk ? 0.18f : 0.06f);
-            lensPaint.setColor(androidx.core.graphics.ColorUtils.setAlphaComponent(_b, Math.min(255, Math.max(android.graphics.Color.alpha(lensBackgroundColor), 84))));
+            int _b = androidx.core.graphics.ColorUtils.blendARGB(lensBackgroundColor, _dk ? 0xFF10151E : 0xFF000000, _dk ? 0.52f : 0.05f);
+            lensPaint.setColor(androidx.core.graphics.ColorUtils.setAlphaComponent(_b, _dk ? 68 : Math.min(255, Math.max(android.graphics.Color.alpha(lensBackgroundColor), 48))));
         } else if (_lm == 1) {
-            int _b = androidx.core.graphics.ColorUtils.blendARGB(lensBackgroundColor, _dk ? 0xFFFFFFFF : 0xFF000000, _dk ? 0.12f : 0.04f);
-            lensPaint.setColor(androidx.core.graphics.ColorUtils.setAlphaComponent(_b, Math.min(255, Math.max(android.graphics.Color.alpha(lensBackgroundColor), 66))));
+            int _b = androidx.core.graphics.ColorUtils.blendARGB(lensBackgroundColor, _dk ? 0xFF121720 : 0xFF000000, _dk ? 0.42f : 0.04f);
+            lensPaint.setColor(androidx.core.graphics.ColorUtils.setAlphaComponent(_b, _dk ? 60 : Math.min(255, Math.max(android.graphics.Color.alpha(lensBackgroundColor), 44))));
         } else {
             lensPaint.setColor(lensBackgroundColor);
         }
@@ -70,7 +70,7 @@ public class GlassTabsView extends FrameLayout {
 
     private void checkBounds() {
         int _tm = org.telegram.messenger.LiteMode.getTgProAnimMode();
-        int i = dp((_tm == 2 ? 9.5f : (_tm == 1 ? 8.0f : 5.5f)) * lensVisibility);
+        int i = dp((_tm == 2 ? 12.5f : (_tm == 1 ? 8.5f : 5.5f)) * lensVisibility);
         lensBoundsForeground.set(lensBounds);
         lensBoundsForeground.inset(-i, -i);
     }

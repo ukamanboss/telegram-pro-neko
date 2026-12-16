@@ -174,11 +174,11 @@ public class ActionBarPopupWindow extends PopupWindow {
                     boolean _pdk = org.telegram.ui.ActionBar.Theme.isCurrentThemeDark();
                     android.graphics.drawable.GradientDrawable tgpro_popup_glass = new android.graphics.drawable.GradientDrawable(
                             android.graphics.drawable.GradientDrawable.Orientation.TOP_BOTTOM,
-                            _pdk ? (_pm == 2 ? new int[]{0x38E8F4FF, 0x0AFFFFFF, 0x1CE0F0FF} : (_pm == 1 ? new int[]{0x22E8F4FF, 0x06FFFFFF, 0x10E0F0FF} : new int[]{0x10FFFFFF, 0x00FFFFFF, 0x06FFFFFF}))
+                            _pdk ? (_pm == 2 ? new int[]{0x18FFFFFF, 0x04FFFFFF, 0x0CFFFFFF} : (_pm == 1 ? new int[]{0x22E8F4FF, 0x06FFFFFF, 0x10E0F0FF} : new int[]{0x10FFFFFF, 0x00FFFFFF, 0x06FFFFFF}))
                                  : new int[]{0x66FFFFFF, 0x14FFFFFF, 0x2EFFFFFF}
                     );
                     tgpro_popup_glass.setCornerRadius(org.telegram.messenger.AndroidUtilities.dp(12));
-                    tgpro_popup_glass.setStroke(org.telegram.messenger.AndroidUtilities.dp(_pm == 2 ? 1.15f : 0.85f), _pdk ? (_pm == 2 ? 0x72E8F4FF : (_pm == 1 ? 0x4AE8F4FF : 0x26FFFFFF)) : 0x72FFFFFF);
+                    tgpro_popup_glass.setStroke(org.telegram.messenger.AndroidUtilities.dp(_pm == 2 ? 0.85f : 0.75f), _pdk ? (_pm == 2 ? 0x44FFFFFF : (_pm == 1 ? 0x4AE8F4FF : 0x26FFFFFF)) : 0x72FFFFFF);
                     setForeground(new android.graphics.drawable.InsetDrawable(tgpro_popup_glass, bgPaddings.left, bgPaddings.top, bgPaddings.right, bgPaddings.bottom));
                 }
             }
