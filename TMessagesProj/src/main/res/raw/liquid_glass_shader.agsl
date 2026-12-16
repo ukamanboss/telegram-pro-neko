@@ -88,7 +88,7 @@ half4 main(in float2 fragCoord) {
   half specBot = n2_4 * n2_4 * edgeSq * 0.55;
 
   half3 specColor = mix(half3(1.0), normalize(glass.rgb + half3(0.12)), 0.32);
-  half specAmt = clamp((specTop * 0.72 + specBot + hairline) * base.a, 0.0, 0.78);
+  half specAmt = clamp((specTop * 0.84 + specBot + hairline) * base.a, 0.0, 0.84);
   base.rgb = clamp(base.rgb - half3(innerDark * base.a) + specColor * specAmt, 0.0, base.a);
 
   return base;

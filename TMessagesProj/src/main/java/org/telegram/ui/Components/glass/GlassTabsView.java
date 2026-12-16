@@ -75,4 +75,63 @@ public class GlassTabsView extends FrameLayout {
         lensBoundsForeground.inset(-i, -i);
     }
 
+
+    private android.graphics.Paint tgProDomeGlowPaint;
+    private android.graphics.Paint tgProDomeRimPaint;
+    private final android.graphics.RectF tgProDomeRect = new android.graphics.RectF();
+    private android.graphics.LinearGradient tgProDomeGrad;
+    private final android.graphics.Matrix tgProDomeMatrix = new android.graphics.Matrix();
+    private int tgProLastAccent = 0;
+
+    @Override
+    protected void dispatchDraw(@NonNull Canvas canvas) {
+        int _gm = LiteMode.getTgProAnimMode();
+        if (_gm >= 1 && !lensBoundsForeground.isEmpty() && lensBoundsForeground.width() > 4 && lensBoundsForeground.height() > 4) {
+            boolean _dk = Theme.isCurrentThemeDark();
+            int _accent = Theme.getColor(Theme.key_chats_actionBackground);
+            if (tgProDomeRimPaint == null) {
+                tgProDomeGlowPaint = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+                tgProDomeGlowPaint.setStyle(android.graphics.Paint.Style.FILL);
+                tgProDomeRimPaint = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+                tgProDomeRimPaint.setStyle(android.graphics.Paint.Style.STROKE);
+            }
+            if (tgProDomeGrad == null || tgProLastAccent != _accent) {
+                tgProLastAccent = _accent;
+                int _topGlow = androidx.core.graphics.ColorUtils.setAlphaComponent(
+                        androidx.core.graphics.ColorUtils.blendARGB(_accent, 0xFFFFFFFF, 0.45f), 74);
+                int _midGlow = androidx.core.graphics.ColorUtils.setAlphaComponent(_accent, 42);
+                int _botGlow = androidx.core.graphics.ColorUtils.setAlphaComponent(_accent, 18);
+                tgProDomeGrad = new android.graphics.LinearGradient(
+                        0f, 0f, 0f, 1f,
+                        new int[]{_topGlow, _midGlow, _botGlow},
+                        new float[]{0f, 0.45f, 1f},
+                        android.graphics.Shader.TileMode.CLAMP
+                );
+                tgProDomeGlowPaint.setShader(tgProDomeGrad);
+            }
+            float _vis = Math.max(0.45f, lensVisibility);
+            float _sw = org.telegram.messenger.AndroidUtilities.dpf2(_gm == 2 ? (1.0f + 0.35f * lensVisibility) : 0.9f);
+            tgProDomeRect.set(
+                    lensBoundsForeground.left + _sw * 0.5f,
+                    lensBoundsForeground.top + _sw * 0.5f,
+                    lensBoundsForeground.right - _sw * 0.5f,
+                    lensBoundsForeground.bottom - _sw * 0.5f
+            );
+            float _rad = tgProDomeRect.height() * 0.5f;
+            tgProDomeMatrix.setScale(1f, Math.max(1f, tgProDomeRect.height()));
+            tgProDomeMatrix.postTranslate(0f, tgProDomeRect.top);
+            tgProDomeGrad.setLocalMatrix(tgProDomeMatrix);
+            tgProDomeGlowPaint.setAlpha(Math.round((_gm == 2 ? 235 : 175) * _vis));
+            canvas.drawRoundRect(tgProDomeRect, _rad, _rad, tgProDomeGlowPaint);
+
+            tgProDomeRimPaint.setStrokeWidth(_sw);
+            int _rimColor = _dk
+                    ? androidx.core.graphics.ColorUtils.blendARGB(0xFFFFFFFF, _accent, 0.25f)
+                    : androidx.core.graphics.ColorUtils.blendARGB(0xFF000000, _accent, 0.35f);
+            tgProDomeRimPaint.setColor(androidx.core.graphics.ColorUtils.setAlphaComponent(
+                    _rimColor, Math.round((_gm == 2 ? 155 : 110) * _vis)));
+            canvas.drawRoundRect(tgProDomeRect, _rad, _rad, tgProDomeRimPaint);
+        }
+        super.dispatchDraw(canvas);
+    }
 }

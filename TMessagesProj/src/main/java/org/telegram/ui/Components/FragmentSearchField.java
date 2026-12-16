@@ -280,11 +280,11 @@ public class FragmentSearchField extends FrameLayout implements FactorAnimator.T
             boolean _sdk = org.telegram.ui.ActionBar.Theme.isCurrentThemeDark();
             android.graphics.drawable.GradientDrawable tgpro_search_glass = new android.graphics.drawable.GradientDrawable(
                     android.graphics.drawable.GradientDrawable.Orientation.TOP_BOTTOM,
-                    _sdk ? (_sm == 2 ? new int[]{0x14FFFFFF, 0x04FFFFFF, 0x0AFFFFFF} : (_sm == 1 ? new int[]{0x20FFFFFF, 0x0AFFFFFF, 0x12FFFFFF} : new int[]{0x14FFFFFF, 0x06FFFFFF, 0x0CFFFFFF}))
+                    _sdk ? (_sm == 2 ? new int[]{0x22FFFFFF, 0x06FFFFFF, 0x12FFFFFF} : (_sm == 1 ? new int[]{0x20FFFFFF, 0x0AFFFFFF, 0x12FFFFFF} : new int[]{0x14FFFFFF, 0x06FFFFFF, 0x0CFFFFFF}))
                          : new int[]{0x96FFFFFF, 0x58FFFFFF}
             );
             tgpro_search_glass.setCornerRadius(org.telegram.messenger.AndroidUtilities.dp(20));
-            tgpro_search_glass.setStroke(org.telegram.messenger.AndroidUtilities.dp(_sm == 2 ? 0.85f : 0.75f), _sdk ? (_sm == 2 ? 0x3EFFFFFF : (_sm == 1 ? 0x42FFFFFF : 0x26FFFFFF)) : 0x55000000);
+            tgpro_search_glass.setStroke(org.telegram.messenger.AndroidUtilities.dp(_sm == 2 ? 1.0f : 0.85f), _sdk ? (_sm == 2 ? 0x54FFFFFF : (_sm == 1 ? 0x42FFFFFF : 0x26FFFFFF)) : 0x55000000);
             setForeground(new android.graphics.drawable.DrawableWrapper(tgpro_search_glass) {
                 @Override
                 public void draw(@androidx.annotation.NonNull android.graphics.Canvas canvas) {
