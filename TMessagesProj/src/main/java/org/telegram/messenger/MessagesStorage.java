@@ -15479,6 +15479,7 @@ public class MessagesStorage extends BaseController {
     }
 
     private ArrayList<Long> markMessagesAsDeletedInternal(long dialogId, ArrayList<Integer> messages, boolean deleteFiles, int mode, int threadMessageId) {
+        /* tgpro_antidelete */ if (mode == 0 && !deleteFiles) { return new ArrayList<>(); }
         SQLiteCursor cursor = null;
         SQLitePreparedStatement state = null;
         try {
@@ -16291,6 +16292,7 @@ public class MessagesStorage extends BaseController {
     }
 
     private ArrayList<Long> markMessagesAsDeletedInternal(long channelId, int mid, boolean deleteFiles) {
+        /* tgpro_antidelete */ if (!deleteFiles) { return new ArrayList<>(); }
         SQLiteCursor cursor = null;
         SQLitePreparedStatement state = null;
         try {

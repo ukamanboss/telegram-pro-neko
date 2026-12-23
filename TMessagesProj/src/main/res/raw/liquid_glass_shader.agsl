@@ -44,8 +44,8 @@ half4 main(in float2 fragCoord) {
   half refract_length = (h + 10.6 * effThick) / max(-refract_vec.z, 0.001);
 
   // Crisp optical water-drop magnification + dramatic curved rim refraction
-  half2 centerZoom = -p * (0.042 * (1.0 - edgeCurve));
-  half2 disp = refract_vec.xy * refract_length * (refract_intensity * (1.42 + 0.56 * edgeCurve)) + centerZoom;
+  half2 centerZoom = -p * (0.052 * (1.0 - edgeCurve));
+  half2 disp = refract_vec.xy * refract_length * (refract_intensity * (1.52 + 0.62 * edgeCurve)) + centerZoom;
 
   half2 minBound = center - size + 0.5;
   half2 maxBound = center + size - 0.5;
@@ -63,7 +63,7 @@ half4 main(in float2 fragCoord) {
 
   // Vivid crystal clarity (no washed-out fog)
   half luma = dot(glass.rgb, half3(0.299, 0.587, 0.114));
-  glass.rgb = clamp(mix(half3(luma), glass.rgb, 1.28), 0.0, glass.a);
+  glass.rgb = clamp(mix(half3(luma), glass.rgb, 1.38), 0.0, glass.a);
 
   // Ultra-clean dark obsidian translucency (eliminates cloudy white tint)
   half4 clearFg = half4(foreground_color_premultiplied) * 0.54;

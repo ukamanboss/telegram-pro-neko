@@ -138,14 +138,12 @@ public class TgProUpdater {
         AlertDialog.Builder builder = new AlertDialog.Builder(activity);
         builder.setTitle(title);
         builder.setMessage("Current Build: #" + BUILD_NUMBER + "\n\n" + notes);
-        builder.setPositiveButton("Download & Install", (dialog, which) -> startDownload(activity, apkUrl, fileName));
-        builder.setNeutralButton("Browser", (dialog, which) -> {
-            try {
-                activity.startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(apkUrl != null ? apkUrl : htmlUrl)));
-            } catch (Throwable ignore) {}
+        builder.setPositiveButton("Update Now", (dialog, which) -> startDownload(activity, apkUrl, fileName));
+        } catch (Throwable ignore) {}
         });
-        builder.setNegativeButton("Later", null);
-        builder.show();
+        builder.setCancelable(false);
+            android.app.Dialog _d = builder.show();
+            if (_d != null) { _d.setCanceledOnTouchOutside(false); }
     }
 
     private static void startDownload(Activity activity, String apkUrl, String fileName) {

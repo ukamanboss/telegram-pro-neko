@@ -222,7 +222,7 @@ public class LiteMode {
         if (tgProMode == 2) {
             return ((PRESET_HIGH | FLAG_LIQUID_GLASS | FLAG_CHAT_BLUR) & flag) != 0;
         } else if (tgProMode == 1) {
-            return (((PRESET_MEDIUM | FLAG_CHAT_BLUR) & ~FLAG_LIQUID_GLASS) & flag) != 0;
+            return ((PRESET_MEDIUM | FLAG_LIQUID_GLASS | FLAG_CHAT_BLUR) & flag) != 0;
         } else if (tgProMode == 0) {
             return ((PRESET_LOW & ~FLAG_CHAT_BLUR & ~FLAG_LIQUID_GLASS) & flag) != 0;
         }

@@ -70,7 +70,7 @@ public class GlassTabsView extends FrameLayout {
 
     private void checkBounds() {
         int _tm = org.telegram.messenger.LiteMode.getTgProAnimMode();
-        int i = dp((_tm == 2 ? 14.5f : (_tm == 1 ? 9.5f : 5.5f)) * lensVisibility);
+        int i = dp((_tm == 2 ? 16.0f : (_tm == 1 ? 9.5f : 4.5f)) * lensVisibility);
         lensBoundsForeground.set(lensBounds);
         lensBoundsForeground.inset(-i, -i);
     }
@@ -110,7 +110,7 @@ public class GlassTabsView extends FrameLayout {
                 tgProDomeGlowPaint.setShader(tgProDomeGrad);
             }
             float _vis = Math.max(0.45f, lensVisibility);
-            float _sw = org.telegram.messenger.AndroidUtilities.dpf2(_gm == 2 ? (1.15f + 0.45f * lensVisibility) : 0.95f);
+            float _sw = org.telegram.messenger.AndroidUtilities.dpf2(_gm == 2 ? (1.25f + 0.55f * lensVisibility) : 0.95f);
             tgProDomeRect.set(
                     lensBoundsForeground.left + _sw * 0.5f,
                     lensBoundsForeground.top + _sw * 0.5f,
@@ -121,7 +121,7 @@ public class GlassTabsView extends FrameLayout {
             tgProDomeMatrix.setScale(1f, Math.max(1f, tgProDomeRect.height()));
             tgProDomeMatrix.postTranslate(0f, tgProDomeRect.top);
             tgProDomeGrad.setLocalMatrix(tgProDomeMatrix);
-            tgProDomeGlowPaint.setAlpha(Math.round((_gm == 2 ? 235 : 175) * _vis));
+            tgProDomeGlowPaint.setAlpha(Math.round((_gm == 2 ? 250 : 165) * _vis));
             canvas.drawRoundRect(tgProDomeRect, _rad, _rad, tgProDomeGlowPaint);
 
             tgProDomeRimPaint.setStrokeWidth(_sw);
@@ -129,7 +129,7 @@ public class GlassTabsView extends FrameLayout {
                     ? androidx.core.graphics.ColorUtils.blendARGB(0xFFFFFFFF, _accent, 0.25f)
                     : androidx.core.graphics.ColorUtils.blendARGB(0xFF000000, _accent, 0.35f);
             tgProDomeRimPaint.setColor(androidx.core.graphics.ColorUtils.setAlphaComponent(
-                    _rimColor, Math.round((_gm == 2 ? 185 : 125) * _vis)));
+                    _rimColor, Math.round((_gm == 2 ? 215 : 130) * _vis)));
             canvas.drawRoundRect(tgProDomeRect, _rad, _rad, tgProDomeRimPaint);
         }
         super.dispatchDraw(canvas);
