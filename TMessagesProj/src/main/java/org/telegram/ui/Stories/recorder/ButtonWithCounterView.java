@@ -209,7 +209,7 @@ public class ButtonWithCounterView extends FrameLayout implements Loadable, Them
             backgroundColor = Theme.getColor(neutral ? Theme.key_buttonNeutral : Theme.key_featuredStickers_addButton, resourcesProvider);
         }
         int tgpro_btn_glass = org.telegram.messenger.LiteMode.getTgProAnimMode();
-        if (filled && tgpro_btn_glass >= 1) {
+        if (filled && tgpro_btn_glass >= 0) {
             backgroundColor = androidx.core.graphics.ColorUtils.setAlphaComponent(backgroundColor, tgpro_btn_glass == 2 ? 174 : 210);
             if (android.os.Build.VERSION.SDK_INT >= 23) {
                 android.graphics.drawable.GradientDrawable _bcGlass = new android.graphics.drawable.GradientDrawable(

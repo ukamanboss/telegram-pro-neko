@@ -380,8 +380,8 @@ public class AlertDialog extends Dialog implements Drawable.Callback, Notificati
             shadowDrawable.setColorFilter(new PorterDuffColorFilter(backgroundColor, PorterDuff.Mode.MULTIPLY));
             shadowDrawable.getPadding(backgroundPaddings);
             int tgpro_alert_glass = org.telegram.messenger.LiteMode.getTgProAnimMode();
-            if (tgpro_alert_glass >= 1) {
-                shadowDrawable.setAlpha(tgpro_alert_glass == 2 ? 182 : 214);
+            if (tgpro_alert_glass >= 0) {
+                shadowDrawable.setAlpha(tgpro_alert_glass == 2 ? 182 : (tgpro_alert_glass == 1 ? 206 : 222));
             }
         }
         withCancelDialog = progressViewStyle == ALERT_TYPE_SPINNER;
@@ -1584,11 +1584,11 @@ public class AlertDialog extends Dialog implements Drawable.Callback, Notificati
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         int _agm = org.telegram.messenger.LiteMode.getTgProAnimMode();
-        if (_agm >= 1 && android.os.Build.VERSION.SDK_INT >= 31) {
+        if (_agm >= 0 && android.os.Build.VERSION.SDK_INT >= 31) {
             android.view.Window _aWin = getWindow();
             if (_aWin != null) {
                 _aWin.addFlags(android.view.WindowManager.LayoutParams.FLAG_BLUR_BEHIND);
-                _aWin.getAttributes().setBlurBehindRadius(org.telegram.messenger.AndroidUtilities.dp(_agm == 2 ? 30 : 18));
+                _aWin.getAttributes().setBlurBehindRadius(org.telegram.messenger.AndroidUtilities.dp(_agm == 2 ? 30 : (_agm == 1 ? 18 : 12)));
             }
         }
         inflateContent(true);

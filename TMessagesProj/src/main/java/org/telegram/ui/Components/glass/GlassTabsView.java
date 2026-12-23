@@ -86,7 +86,7 @@ public class GlassTabsView extends FrameLayout {
     @Override
     protected void dispatchDraw(@NonNull Canvas canvas) {
         int _gm = LiteMode.getTgProAnimMode();
-        if (_gm >= 1 && !lensBoundsForeground.isEmpty() && lensBoundsForeground.width() > 4 && lensBoundsForeground.height() > 4) {
+        if (_gm >= 0 && !lensBoundsForeground.isEmpty() && lensBoundsForeground.width() > 4 && lensBoundsForeground.height() > 4) {
             boolean _dk = Theme.isCurrentThemeDark();
             int _accent = Theme.getColor(Theme.key_chats_actionBackground);
             if (tgProDomeRimPaint == null) {
@@ -121,7 +121,7 @@ public class GlassTabsView extends FrameLayout {
             tgProDomeMatrix.setScale(1f, Math.max(1f, tgProDomeRect.height()));
             tgProDomeMatrix.postTranslate(0f, tgProDomeRect.top);
             tgProDomeGrad.setLocalMatrix(tgProDomeMatrix);
-            tgProDomeGlowPaint.setAlpha(Math.round((_gm == 2 ? 250 : 165) * _vis));
+            tgProDomeGlowPaint.setAlpha(Math.round((_gm == 2 ? 250 : (_gm == 1 ? 165 : 120)) * _vis));
             canvas.drawRoundRect(tgProDomeRect, _rad, _rad, tgProDomeGlowPaint);
 
             tgProDomeRimPaint.setStrokeWidth(_sw);
@@ -129,7 +129,7 @@ public class GlassTabsView extends FrameLayout {
                     ? androidx.core.graphics.ColorUtils.blendARGB(0xFFFFFFFF, _accent, 0.25f)
                     : androidx.core.graphics.ColorUtils.blendARGB(0xFF000000, _accent, 0.35f);
             tgProDomeRimPaint.setColor(androidx.core.graphics.ColorUtils.setAlphaComponent(
-                    _rimColor, Math.round((_gm == 2 ? 215 : 130) * _vis)));
+                    _rimColor, Math.round((_gm == 2 ? 215 : (_gm == 1 ? 130 : 95)) * _vis)));
             canvas.drawRoundRect(tgProDomeRect, _rad, _rad, tgProDomeRimPaint);
         }
         super.dispatchDraw(canvas);

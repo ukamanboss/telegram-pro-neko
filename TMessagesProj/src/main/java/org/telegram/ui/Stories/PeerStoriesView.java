@@ -1396,7 +1396,7 @@ public class PeerStoriesView extends SizeNotifierFrameLayout implements Notifica
                 }
 
                 private void addSpeedLayout(ActionBarPopupWindow.ActionBarPopupWindowLayout popupLayout, boolean addGap) {
-        if (org.telegram.messenger.LiteMode.getTgProAnimMode() >= 1 && blurredBackgroundDrawableFactory != null && blurredBackgroundColorProvider != null && popupLayout != null) {
+        if (org.telegram.messenger.LiteMode.getTgProAnimMode() >= 0 && blurredBackgroundDrawableFactory != null && blurredBackgroundColorProvider != null && popupLayout != null) {
             org.telegram.ui.Components.blur3.drawable.BlurredBackgroundDrawable _stMenuBlur = blurredBackgroundDrawableFactory.create(popupLayout, blurredBackgroundColorProvider, true);
             _stMenuBlur.setRadius(org.telegram.messenger.AndroidUtilities.dp(12));
             popupLayout.setBackgroundDrawable(_stMenuBlur);

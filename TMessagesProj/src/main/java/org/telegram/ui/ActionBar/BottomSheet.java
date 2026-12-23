@@ -1368,13 +1368,13 @@ public class BottomSheet extends Dialog implements BaseFragment.AttachedSheet {
         backgroundPaddingLeft = padding.left;
         backgroundPaddingTop = padding.top;
         int tgpro_bs_glass = org.telegram.messenger.LiteMode.getTgProAnimMode();
-        if (tgpro_bs_glass >= 1) {
-            shadowDrawable.setAlpha(tgpro_bs_glass == 2 ? 176 : 212);
+        if (tgpro_bs_glass >= 0) {
+            shadowDrawable.setAlpha(tgpro_bs_glass == 2 ? 176 : (tgpro_bs_glass == 1 ? 204 : 222));
             if (android.os.Build.VERSION.SDK_INT >= 31) {
                 android.view.Window _bsWin = getWindow();
                 if (_bsWin != null) {
                     _bsWin.addFlags(android.view.WindowManager.LayoutParams.FLAG_BLUR_BEHIND);
-                    _bsWin.getAttributes().setBlurBehindRadius(org.telegram.messenger.AndroidUtilities.dp(tgpro_bs_glass == 2 ? 34 : 20));
+                    _bsWin.getAttributes().setBlurBehindRadius(org.telegram.messenger.AndroidUtilities.dp(tgpro_bs_glass == 2 ? 34 : (tgpro_bs_glass == 1 ? 20 : 12)));
                 }
             }
         }
@@ -1497,8 +1497,8 @@ public class BottomSheet extends Dialog implements BaseFragment.AttachedSheet {
             if (color != internalBackgroundColor) {
                 shadowDrawable.setColorFilter(themedBackgroundFilter = new PorterDuffColorFilter(color, PorterDuff.Mode.MULTIPLY));
             int _bsm2 = org.telegram.messenger.LiteMode.getTgProAnimMode();
-            if (_bsm2 >= 1) {
-                shadowDrawable.setAlpha(_bsm2 == 2 ? 176 : 212);
+            if (_bsm2 >= 0) {
+                shadowDrawable.setAlpha(_bsm2 == 2 ? 176 : (_bsm2 == 1 ? 204 : 222));
             }
                 internalBackgroundColor = color;
                 if (container != null) {
