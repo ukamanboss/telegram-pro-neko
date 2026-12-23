@@ -169,7 +169,7 @@ public class ActionBarPopupWindow extends PopupWindow {
                 backgroundDrawable.getPadding(bgPaddings);
             if (!(backgroundDrawable instanceof org.telegram.ui.Components.blur3.drawable.BlurredBackgroundDrawable)) {
                 int _pm = org.telegram.messenger.LiteMode.getTgProAnimMode();
-                backgroundDrawable.setAlpha(_pm == 2 ? 168 : (_pm == 1 ? 206 : 242));
+                backgroundDrawable.setAlpha(_pm == 2 ? 184 : (_pm == 1 ? 200 : 214));
                 if (android.os.Build.VERSION.SDK_INT >= 23) {
                     boolean _pdk = org.telegram.ui.ActionBar.Theme.isCurrentThemeDark();
                     android.graphics.drawable.GradientDrawable tgpro_popup_glass = new android.graphics.drawable.GradientDrawable(
@@ -178,7 +178,7 @@ public class ActionBarPopupWindow extends PopupWindow {
                                  : new int[]{0x66FFFFFF, 0x14FFFFFF, 0x2EFFFFFF}
                     );
                     tgpro_popup_glass.setCornerRadius(org.telegram.messenger.AndroidUtilities.dp(12));
-                    tgpro_popup_glass.setStroke(org.telegram.messenger.AndroidUtilities.dp(_pm == 2 ? 0.85f : 0.75f), _pdk ? (_pm == 2 ? 0x44FFFFFF : (_pm == 1 ? 0x4AE8F4FF : 0x26FFFFFF)) : 0x72FFFFFF);
+                    tgpro_popup_glass.setStroke(Math.max(1, org.telegram.messenger.AndroidUtilities.dp(0.4f)), _pdk ? (_pm == 2 ? 0x44FFFFFF : (_pm == 1 ? 0x4AE8F4FF : 0x26FFFFFF)) : 0x72FFFFFF);
                     setForeground(new android.graphics.drawable.InsetDrawable(tgpro_popup_glass, bgPaddings.left, bgPaddings.top, bgPaddings.right, bgPaddings.bottom));
                 }
             }

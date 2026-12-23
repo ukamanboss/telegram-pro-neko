@@ -98,9 +98,9 @@ public class GlassTabsView extends FrameLayout {
             if (tgProDomeGrad == null || tgProLastAccent != _accent) {
                 tgProLastAccent = _accent;
                 int _topGlow = androidx.core.graphics.ColorUtils.setAlphaComponent(
-                        androidx.core.graphics.ColorUtils.blendARGB(_accent, 0xFF7DD3FC, 0.50f), 96);
-                int _midGlow = androidx.core.graphics.ColorUtils.setAlphaComponent(androidx.core.graphics.ColorUtils.blendARGB(_accent, 0xFF38BDF8, 0.35f), 54);
-                int _botGlow = androidx.core.graphics.ColorUtils.setAlphaComponent(_accent, 18);
+                        androidx.core.graphics.ColorUtils.blendARGB(_accent, 0xFF7DD3FC, 0.52f), 112);
+                int _midGlow = androidx.core.graphics.ColorUtils.setAlphaComponent(androidx.core.graphics.ColorUtils.blendARGB(_accent, 0xFF38BDF8, 0.38f), 64);
+                int _botGlow = androidx.core.graphics.ColorUtils.setAlphaComponent(_accent, 28);
                 tgProDomeGrad = new android.graphics.LinearGradient(
                         0f, 0f, 0f, 1f,
                         new int[]{_topGlow, _midGlow, _botGlow},
@@ -109,8 +109,8 @@ public class GlassTabsView extends FrameLayout {
                 );
                 tgProDomeGlowPaint.setShader(tgProDomeGrad);
             }
-            float _vis = Math.max(0.45f, lensVisibility);
-            float _sw = org.telegram.messenger.AndroidUtilities.dpf2(_gm == 2 ? (1.25f + 0.55f * lensVisibility) : 0.95f);
+            float _vis = Math.max(0.76f, lensVisibility);
+            float _sw = org.telegram.messenger.AndroidUtilities.dpf2(_gm == 2 ? (0.95f + 0.40f * lensVisibility) : 0.85f);
             tgProDomeRect.set(
                     lensBoundsForeground.left + _sw * 0.5f,
                     lensBoundsForeground.top + _sw * 0.5f,

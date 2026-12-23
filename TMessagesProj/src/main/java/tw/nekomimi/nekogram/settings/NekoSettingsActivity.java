@@ -164,7 +164,7 @@ public class NekoSettingsActivity extends BaseNekoSettingsActivity {
 
         items.add(UItem.asButton(generalRow, R.drawable.msg_media, LocaleController.getString(R.string.General)).slug("general"));
         items.add(UItem.asButton(appearanceRow, R.drawable.msg_theme, LocaleController.getString(R.string.ChangeChannelNameColor2)).slug("appearance"));
-        String[] _animModes = new String[]{"Low-End (Feather Acrylic)", "Mid-Range (HyperOS Frosted)", "High-End (HyperOS Liquid Glass)"};
+        String[] _animModes = new String[]{"Low-End (Lite Glass)", "Mid-Range (Balanced Glass)", "High-End (Ultra Liquid Glass)"};
         int _curAnim = org.telegram.messenger.LiteMode.getTgProAnimMode();
         if (_curAnim < 0 || _curAnim > 2) _curAnim = 2;
         items.add(UItem.asButtonSubtext(animPresetRow, R.drawable.msg_fave, "Device Animation Mode", _animModes[_curAnim]).slug("anim_preset"));
@@ -202,7 +202,7 @@ public class NekoSettingsActivity extends BaseNekoSettingsActivity {
         } else if (id == generalRow) {
             presentFragment(new NekoGeneralSettingsActivity());
         } else if (id == animPresetRow) {
-            String[] _modes = new String[]{"Low-End (Feather Acrylic)", "Mid-Range (HyperOS Frosted)", "High-End (HyperOS Liquid Glass)"};
+            String[] _modes = new String[]{"Low-End (Lite Glass)", "Mid-Range (Balanced Glass)", "High-End (Ultra Liquid Glass)"};
             new org.telegram.ui.ActionBar.AlertDialog.Builder(getParentActivity())
                     .setTitle("Device Animation Mode")
                     .setItems(_modes, (dialog, which) -> {

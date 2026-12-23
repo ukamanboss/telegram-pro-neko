@@ -334,10 +334,10 @@ public class BlurredBackgroundDrawable extends GlassDrawable implements Theme.Co
         if (tgProMode_colors == 2) {
             if (_tgDark) {
                 int _obs = androidx.core.graphics.ColorUtils.blendARGB(backgroundColor, 0xFF040609, 0.84f);
-                backgroundColor = androidx.core.graphics.ColorUtils.setAlphaComponent(_obs, Math.min(android.graphics.Color.alpha(backgroundColor), 102));
+                backgroundColor = androidx.core.graphics.ColorUtils.setAlphaComponent(_obs, Math.min(android.graphics.Color.alpha(backgroundColor), 134));
             }
-            strokeColorTop = _tgDark ? 0x7AFFFFFF : 0xD0FFFFFF;
-            strokeColorBottom = _tgDark ? 0x32FFFFFF : 0x60FFFFFF;
+            strokeColorTop = _tgDark ? 0x68FFFFFF : 0xC8FFFFFF;
+            strokeColorBottom = _tgDark ? 0x26FFFFFF : 0x54FFFFFF;
         } else if (tgProMode_colors == 1) {
             int _blendedMid = _tgDark
                     ? androidx.core.graphics.ColorUtils.blendARGB(backgroundColor, 0xFF0A0D12, 0.55f)

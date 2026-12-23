@@ -8855,10 +8855,12 @@ public class Theme {
     public static int getColor(int key, boolean[] isDefault, boolean ignoreAnimation) {
         int _bgStyle = org.telegram.messenger.MessagesController.getGlobalMainSettings().getInt("tgpro_bg_style", 1);
         if (_bgStyle > 0 && isCurrentThemeDark()) {
-            if (key == key_windowBackgroundWhite) {
-                return _bgStyle == 1 ? 0xFF05070E : (_bgStyle == 2 ? 0xFF080D1C : 0xFF0E131D);
-            } else if (key == key_windowBackgroundGray) {
-                return _bgStyle == 1 ? 0xFF0B101E : (_bgStyle == 2 ? 0xFF101930 : 0xFF161D2B);
+            if (key == key_windowBackgroundGray) {
+                return _bgStyle == 1 ? 0xFF000000 : (_bgStyle == 2 ? 0xFF050914 : 0xFF0B0F18);
+            } else if (key == key_windowBackgroundWhite) {
+                return _bgStyle == 1 ? 0xFF0B0F18 : (_bgStyle == 2 ? 0xFF10182B : 0xFF151C29);
+            } else if (key == key_dialogBackground) {
+                return _bgStyle == 1 ? 0xFF0A0E16 : (_bgStyle == 2 ? 0xFF0E1526 : 0xFF141B28);
             }
         }
         if (SharedConfig.compactMode) {
