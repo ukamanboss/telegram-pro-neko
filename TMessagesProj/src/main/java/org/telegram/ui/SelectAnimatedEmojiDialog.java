@@ -530,13 +530,32 @@ public class SelectAnimatedEmojiDialog extends FrameLayout implements Notificati
         }
 
         backgroundView = new View(context) {
+            private final android.graphics.Paint tgBgPaint = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+            private final android.graphics.Paint tgRimPaint = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+            private final android.graphics.RectF tgRect = new android.graphics.RectF();
+
             @Override
             protected void onDraw(Canvas canvas) {
                 if (!drawBackground) {
                     super.dispatchDraw(canvas);
                     return;
                 }
-                canvas.drawColor(Theme.getColor(Theme.key_actionBarDefaultSubmenuBackground, resourcesProvider));
+                int _emMode = org.telegram.messenger.LiteMode.getTgProAnimMode();
+                int _rawBg = Theme.getColor(Theme.key_actionBarDefaultSubmenuBackground, resourcesProvider);
+                boolean _dk = Theme.isCurrentThemeDark();
+                int _fill = _dk
+                        ? androidx.core.graphics.ColorUtils.setAlphaComponent(androidx.core.graphics.ColorUtils.blendARGB(_rawBg, 0xFF060910, 0.80f), _emMode == 2 ? 214 : (_emMode == 1 ? 224 : 234))
+                        : androidx.core.graphics.ColorUtils.setAlphaComponent(_rawBg, _emMode == 2 ? 220 : 235);
+                float _r = org.telegram.messenger.AndroidUtilities.dp(14);
+                float _sw = org.telegram.messenger.AndroidUtilities.dpf2(_emMode == 2 ? 0.9f : 0.75f);
+                tgRect.set(_sw * 0.5f, _sw * 0.5f, getWidth() - _sw * 0.5f, getHeight() - _sw * 0.5f);
+                tgBgPaint.setStyle(android.graphics.Paint.Style.FILL);
+                tgBgPaint.setColor(_fill);
+                canvas.drawRoundRect(tgRect, _r, _r, tgBgPaint);
+                tgRimPaint.setStyle(android.graphics.Paint.Style.STROKE);
+                tgRimPaint.setStrokeWidth(_sw);
+                tgRimPaint.setColor(_dk ? (_emMode == 2 ? 0x52FFFFFF : 0x3EFFFFFF) : 0x80FFFFFF);
+                canvas.drawRoundRect(tgRect, _r, _r, tgRimPaint);
             }
         };
 

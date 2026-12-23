@@ -1369,7 +1369,8 @@ public class BottomSheet extends Dialog implements BaseFragment.AttachedSheet {
         backgroundPaddingTop = padding.top;
         int tgpro_bs_glass = org.telegram.messenger.LiteMode.getTgProAnimMode();
         if (tgpro_bs_glass >= 0) {
-            shadowDrawable.setAlpha(tgpro_bs_glass == 2 ? 176 : (tgpro_bs_glass == 1 ? 204 : 222));
+            boolean _tgBsBlur1 = android.os.Build.VERSION.SDK_INT >= 31 && getContext().getSystemService(android.view.WindowManager.class) != null && getContext().getSystemService(android.view.WindowManager.class).isCrossWindowBlurEnabled();
+            shadowDrawable.setAlpha(_tgBsBlur1 ? (tgpro_bs_glass == 2 ? 184 : (tgpro_bs_glass == 1 ? 204 : 220)) : (tgpro_bs_glass == 2 ? 238 : (tgpro_bs_glass == 1 ? 242 : 246)));
             if (android.os.Build.VERSION.SDK_INT >= 31) {
                 android.view.Window _bsWin = getWindow();
                 if (_bsWin != null) {
@@ -1498,7 +1499,8 @@ public class BottomSheet extends Dialog implements BaseFragment.AttachedSheet {
                 shadowDrawable.setColorFilter(themedBackgroundFilter = new PorterDuffColorFilter(color, PorterDuff.Mode.MULTIPLY));
             int _bsm2 = org.telegram.messenger.LiteMode.getTgProAnimMode();
             if (_bsm2 >= 0) {
-                shadowDrawable.setAlpha(_bsm2 == 2 ? 176 : (_bsm2 == 1 ? 204 : 222));
+                boolean _tgBsBlur2 = android.os.Build.VERSION.SDK_INT >= 31 && getContext().getSystemService(android.view.WindowManager.class) != null && getContext().getSystemService(android.view.WindowManager.class).isCrossWindowBlurEnabled();
+            shadowDrawable.setAlpha(_tgBsBlur2 ? (_bsm2 == 2 ? 184 : (_bsm2 == 1 ? 204 : 220)) : (_bsm2 == 2 ? 238 : (_bsm2 == 1 ? 242 : 246)));
             }
                 internalBackgroundColor = color;
                 if (container != null) {

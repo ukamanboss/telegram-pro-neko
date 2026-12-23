@@ -311,7 +311,7 @@ public class ActionBarPopupWindow extends PopupWindow {
                 backgroundDrawable.setColorFilter(new PorterDuffColorFilter(backgroundColor = color, PorterDuff.Mode.MULTIPLY));
             if (!(backgroundDrawable instanceof org.telegram.ui.Components.blur3.drawable.BlurredBackgroundDrawable)) {
                 int _pm2 = org.telegram.messenger.LiteMode.getTgProAnimMode();
-                backgroundDrawable.setAlpha(_pm2 == 2 ? 168 : (_pm2 == 1 ? 206 : 242));
+                backgroundDrawable.setAlpha(_pm2 == 2 ? 186 : (_pm2 == 1 ? 200 : 214));
             }
             }
         }
@@ -397,7 +397,18 @@ public class ActionBarPopupWindow extends PopupWindow {
                 }
             } else if (backgroundDrawable != null) {
                 int _pm3 = org.telegram.messenger.LiteMode.getTgProAnimMode();
-                backgroundDrawable.setAlpha(_pm3 == 2 ? 156 : (_pm3 == 1 ? 198 : 240));
+                backgroundDrawable.setAlpha(_pm3 == 2 ? 186 : (_pm3 == 1 ? 200 : 214));
+                backgroundDrawable.getPadding(bgPaddings);
+                if (android.os.Build.VERSION.SDK_INT >= 23) {
+                    boolean _pdk3 = org.telegram.ui.ActionBar.Theme.isCurrentThemeDark();
+                    android.graphics.drawable.GradientDrawable _pg3 = new android.graphics.drawable.GradientDrawable(
+                            android.graphics.drawable.GradientDrawable.Orientation.TOP_BOTTOM,
+                            _pdk3 ? new int[]{0x22FFFFFF, 0x04FFFFFF, 0x0EFFFFFF} : new int[]{0x40FFFFFF, 0x10FFFFFF, 0x20FFFFFF}
+                    );
+                    _pg3.setCornerRadius(org.telegram.messenger.AndroidUtilities.dp(12));
+                    _pg3.setStroke(Math.max(1, org.telegram.messenger.AndroidUtilities.dp(0.45f)), _pdk3 ? (_pm3 == 2 ? 0x52FFFFFF : (_pm3 == 1 ? 0x44FFFFFF : 0x36FFFFFF)) : 0x72FFFFFF);
+                    setForeground(new android.graphics.drawable.InsetDrawable(_pg3, bgPaddings.left, bgPaddings.top, bgPaddings.right, bgPaddings.bottom));
+                }
             }
             if (backgroundDrawable != null) {
                 backgroundDrawable.getPadding(bgPaddings);

@@ -209,7 +209,7 @@ public class NekoSettingsActivity extends BaseNekoSettingsActivity {
                         org.telegram.messenger.MessagesController.getGlobalMainSettings().edit().putInt("tgpro_anim_mode", which).apply();
                         if (listView != null && listView.adapter != null) { listView.adapter.update(true); }
                         if (parentLayout != null) {
-                            parentLayout.rebuildAllFragmentViews(false, false);
+                            org.telegram.messenger.NotificationCenter.getGlobalInstance().postNotificationName(org.telegram.messenger.NotificationCenter.didSetNewTheme, false); parentLayout.rebuildAllFragmentViews(false, false);
                         }
                         android.widget.Toast.makeText(getParentActivity(), "Mode: " + _modes[which], android.widget.Toast.LENGTH_SHORT).show();
                     })
@@ -221,7 +221,7 @@ public class NekoSettingsActivity extends BaseNekoSettingsActivity {
                     .setItems(_bgs, (dialog, which) -> {
                         org.telegram.messenger.MessagesController.getGlobalMainSettings().edit().putInt("tgpro_bg_style", which).apply();
                         if (listView != null && listView.adapter != null) { listView.adapter.update(true); }
-                        if (parentLayout != null) { parentLayout.rebuildAllFragmentViews(false, false); }
+                        if (parentLayout != null) { org.telegram.messenger.NotificationCenter.getGlobalInstance().postNotificationName(org.telegram.messenger.NotificationCenter.didSetNewTheme, false); parentLayout.rebuildAllFragmentViews(false, false); }
                         android.widget.Toast.makeText(getParentActivity(), "Background: " + _bgs[which], android.widget.Toast.LENGTH_SHORT).show();
                     })
                     .show();

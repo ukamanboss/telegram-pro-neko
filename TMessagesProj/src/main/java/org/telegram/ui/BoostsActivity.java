@@ -210,7 +210,7 @@ public class BoostsActivity extends GradientHeaderActivity implements Notificati
                     LinkActionView linkActionView = new LinkActionView(getContext(), BoostsActivity.this, null, 0, false, false);
                     view = linkActionView;
                     linkActionView.hideOptions();
-                    view.setPadding(AndroidUtilities.dp(11), 0, AndroidUtilities.dp(11), AndroidUtilities.dp(24));
+                    view.setPadding(AndroidUtilities.dp(11), 0, AndroidUtilities.dp(11), AndroidUtilities.dp(24) + AndroidUtilities.navigationBarHeight);
                     break;
                 case SHOW_PREPARED_GIVE_AWAY:
                     view = new GiveawayCell(getContext(), 0, 0, false);

@@ -3735,7 +3735,7 @@ public class RecyclerListView extends RecyclerView implements IBlur3Capture {
             }
             float _sw = org.telegram.messenger.AndroidUtilities.dpf2(_cm == 2 ? 1.05f : (_cm == 1 ? 0.9f : 0.7f));
             tgProCardRimPaint.setStrokeWidth(_sw);
-            int _rimBase = _dk ? (_cm == 2 ? 0x4CFFFFFF : (_cm == 1 ? 0x34FFFFFF : 0x1EFFFFFF)) : (_cm == 2 ? 0x99FFFFFF : (_cm == 1 ? 0x6CFFFFFF : 0x40FFFFFF));
+            int _rimBase = _dk ? (_cm == 2 ? 0x4EFFFFFF : (_cm == 1 ? 0x40FFFFFF : 0x32FFFFFF)) : (_cm == 2 ? 0x99FFFFFF : (_cm == 1 ? 0x6CFFFFFF : 0x40FFFFFF));
             int _rimAlpha = Math.round(android.graphics.Color.alpha(_rimBase) * Math.min(1f, alpha));
             tgProCardRimPaint.setColor(androidx.core.graphics.ColorUtils.setAlphaComponent(_rimBase, _rimAlpha));
             tgProCardRect.set(rect.left + _sw * 0.5f, rect.top + _sw * 0.5f, rect.right - _sw * 0.5f, rect.bottom - _sw * 0.5f);

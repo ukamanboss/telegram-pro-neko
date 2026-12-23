@@ -211,7 +211,8 @@ public class FragmentFloatingButton extends FrameLayout implements FactorAnimato
             progressView.setProgressColor(Theme.getColor(Theme.key_chats_actionIcon, resourcesProvider));
             int _fabMode = org.telegram.messenger.LiteMode.getTgProAnimMode();
             int _rawFab = Theme.getColor(Theme.key_featuredStickers_addButton, resourcesProvider);
-            final int color = _fabMode == 2 ? androidx.core.graphics.ColorUtils.setAlphaComponent(_rawFab, 124) : (_fabMode == 1 ? androidx.core.graphics.ColorUtils.setAlphaComponent(_rawFab, 158) : androidx.core.graphics.ColorUtils.setAlphaComponent(_rawFab, 228));
+            int _fabObs = org.telegram.ui.ActionBar.Theme.isCurrentThemeDark() ? androidx.core.graphics.ColorUtils.blendARGB(_rawFab, 0xFF0A101A, 0.62f) : _rawFab;
+            final int color = androidx.core.graphics.ColorUtils.setAlphaComponent(_fabObs, _fabMode == 2 ? 168 : (_fabMode == 1 ? 184 : 202));
             final int pressedColor = Theme.getColor(Theme.key_featuredStickers_addButtonPressed, resourcesProvider);
             if (android.os.Build.VERSION.SDK_INT >= 23) {
                 android.graphics.drawable.GradientDrawable tgpro_fab_glass = new android.graphics.drawable.GradientDrawable(
@@ -219,7 +220,7 @@ public class FragmentFloatingButton extends FrameLayout implements FactorAnimato
                         _fabMode == 2 ? new int[]{0x3CFFFFFF, 0x08FFFFFF, 0x1EFFFFFF} : (_fabMode == 1 ? new int[]{0x34FFFFFF, 0x06FFFFFF, 0x16FFFFFF} : new int[]{0x1EFFFFFF, 0x00FFFFFF, 0x0EFFFFFF})
                 );
                 tgpro_fab_glass.setCornerRadius(dp(22));
-                tgpro_fab_glass.setStroke(dp(_fabMode == 2 ? 1.1f : 0.9f), _fabMode == 2 ? 0x7AFFFFFF : (_fabMode == 1 ? 0x62FFFFFF : 0x3CFFFFFF));
+                tgpro_fab_glass.setStroke(Math.max(1, dp(_fabMode == 2 ? 0.85f : (_fabMode == 1 ? 0.75f : 0.65f))), _fabMode == 2 ? 0x7AFFFFFF : (_fabMode == 1 ? 0x64FFFFFF : 0x52FFFFFF));
                 setForeground(new android.graphics.drawable.InsetDrawable(tgpro_fab_glass, dp(6)));
             }
             if (recolorBackground) {

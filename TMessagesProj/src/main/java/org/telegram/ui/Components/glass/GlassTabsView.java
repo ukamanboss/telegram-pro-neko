@@ -54,7 +54,7 @@ public class GlassTabsView extends FrameLayout {
             int _b = androidx.core.graphics.ColorUtils.blendARGB(lensBackgroundColor, _dk ? 0xFF121720 : 0xFF000000, _dk ? 0.42f : 0.04f);
             lensPaint.setColor(androidx.core.graphics.ColorUtils.setAlphaComponent(_b, _dk ? 60 : Math.min(255, Math.max(android.graphics.Color.alpha(lensBackgroundColor), 44))));
         } else {
-            lensPaint.setColor(lensBackgroundColor);
+            int _bl = androidx.core.graphics.ColorUtils.blendARGB(lensBackgroundColor, _dk ? 0xFF141A24 : 0xFF000000, _dk ? 0.36f : 0.04f); lensPaint.setColor(androidx.core.graphics.ColorUtils.setAlphaComponent(_bl, _dk ? 58 : Math.min(255, Math.max(android.graphics.Color.alpha(lensBackgroundColor), 40))));
         }
     }
 
@@ -70,7 +70,7 @@ public class GlassTabsView extends FrameLayout {
 
     private void checkBounds() {
         int _tm = org.telegram.messenger.LiteMode.getTgProAnimMode();
-        int i = dp((_tm == 2 ? 16.0f : (_tm == 1 ? 9.5f : 4.5f)) * lensVisibility);
+        int i = dp((_tm == 2 ? 15.0f : (_tm == 1 ? 11.0f : 7.5f)) * lensVisibility);
         lensBoundsForeground.set(lensBounds);
         lensBoundsForeground.inset(-i, -i);
     }
@@ -111,10 +111,11 @@ public class GlassTabsView extends FrameLayout {
             }
             float _vis = Math.max(0.76f, lensVisibility);
             float _sw = org.telegram.messenger.AndroidUtilities.dpf2(_gm == 2 ? (0.95f + 0.40f * lensVisibility) : 0.85f);
+            float _padX = org.telegram.messenger.AndroidUtilities.dpf2(1.5f);
             tgProDomeRect.set(
-                    lensBoundsForeground.left + _sw * 0.5f,
+                    Math.max(_padX, lensBoundsForeground.left + _sw * 0.5f),
                     lensBoundsForeground.top + _sw * 0.5f,
-                    lensBoundsForeground.right - _sw * 0.5f,
+                    Math.min(getWidth() - _padX, lensBoundsForeground.right - _sw * 0.5f),
                     lensBoundsForeground.bottom - _sw * 0.5f
             );
             float _rad = tgProDomeRect.height() * 0.5f;

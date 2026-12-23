@@ -381,7 +381,8 @@ public class AlertDialog extends Dialog implements Drawable.Callback, Notificati
             shadowDrawable.getPadding(backgroundPaddings);
             int tgpro_alert_glass = org.telegram.messenger.LiteMode.getTgProAnimMode();
             if (tgpro_alert_glass >= 0) {
-                shadowDrawable.setAlpha(tgpro_alert_glass == 2 ? 182 : (tgpro_alert_glass == 1 ? 206 : 222));
+                boolean _tgAdBlur = android.os.Build.VERSION.SDK_INT >= 31 && context.getSystemService(android.view.WindowManager.class) != null && context.getSystemService(android.view.WindowManager.class).isCrossWindowBlurEnabled();
+                shadowDrawable.setAlpha(_tgAdBlur ? (tgpro_alert_glass == 2 ? 188 : (tgpro_alert_glass == 1 ? 206 : 222)) : (tgpro_alert_glass == 2 ? 238 : (tgpro_alert_glass == 1 ? 242 : 246)));
             }
         }
         withCancelDialog = progressViewStyle == ALERT_TYPE_SPINNER;
@@ -1506,7 +1507,7 @@ public class AlertDialog extends Dialog implements Drawable.Callback, Notificati
                     ShapeDrawable shapeDrawable = new ShapeDrawable(new RoundRectShape(new float[]{rad, rad, rad, rad, rad, rad, rad, rad}, null, null));
                     shapeDrawable.getPaint().setColor(ColorUtils.setAlphaComponent(backgroundColor, (int) (blurAlpha * 255)));
                     window.setBackgroundDrawable(shapeDrawable);
-                    if (blurBehind || (org.telegram.messenger.LiteMode.getTgProAnimMode() >= 1 && android.os.Build.VERSION.SDK_INT >= 33)) {
+                    if (blurBehind || (org.telegram.messenger.LiteMode.getTgProAnimMode() >= 0 && android.os.Build.VERSION.SDK_INT >= 33)) {
                         params.flags |= WindowManager.LayoutParams.FLAG_BLUR_BEHIND;
                         params.setBlurBehindRadius(20);
                     }

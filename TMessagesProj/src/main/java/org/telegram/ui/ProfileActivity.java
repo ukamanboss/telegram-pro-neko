@@ -3971,6 +3971,8 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
 
         if (myProfile) {
             bottomButtonsContainer = new FrameLayout(context);
+            bottomButtonsContainer.setVisibility(View.INVISIBLE);
+            bottomButtonsContainer.setAlpha(0f);
 
             bottomButtonContainer = new FrameLayout[2];
             bottomButton = new ButtonWithCounterView[2];

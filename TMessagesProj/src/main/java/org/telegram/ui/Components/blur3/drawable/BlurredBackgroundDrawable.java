@@ -333,23 +333,25 @@ public class BlurredBackgroundDrawable extends GlassDrawable implements Theme.Co
         int _tgAccent = org.telegram.ui.ActionBar.Theme.getColor(org.telegram.ui.ActionBar.Theme.key_chats_actionBackground);
         if (tgProMode_colors == 2) {
             if (_tgDark) {
-                int _obs = androidx.core.graphics.ColorUtils.blendARGB(backgroundColor, 0xFF040609, 0.84f);
-                backgroundColor = androidx.core.graphics.ColorUtils.setAlphaComponent(_obs, Math.min(android.graphics.Color.alpha(backgroundColor), 134));
+                int _obs = androidx.core.graphics.ColorUtils.blendARGB(backgroundColor, 0xFF040609, 0.85f);
+                backgroundColor = androidx.core.graphics.ColorUtils.setAlphaComponent(_obs, Math.min(android.graphics.Color.alpha(backgroundColor), 152));
             }
-            strokeColorTop = _tgDark ? 0x68FFFFFF : 0xC8FFFFFF;
-            strokeColorBottom = _tgDark ? 0x26FFFFFF : 0x54FFFFFF;
+            strokeColorTop = _tgDark ? 0x6CFFFFFF : 0xC8FFFFFF;
+            strokeColorBottom = _tgDark ? 0x28FFFFFF : 0x54FFFFFF;
         } else if (tgProMode_colors == 1) {
             int _blendedMid = _tgDark
-                    ? androidx.core.graphics.ColorUtils.blendARGB(backgroundColor, 0xFF0A0D12, 0.55f)
+                    ? androidx.core.graphics.ColorUtils.blendARGB(backgroundColor, 0xFF060910, 0.80f)
                     : androidx.core.graphics.ColorUtils.blendARGB(backgroundColor, _tgAccent, 0.08f);
-            backgroundColor = androidx.core.graphics.ColorUtils.setAlphaComponent(_blendedMid, Math.min(android.graphics.Color.alpha(backgroundColor), 156));
-            strokeColorTop = _tgDark ? 0x44FFFFFF : 0xA8FFFFFF;
-            strokeColorBottom = _tgDark ? 0x1AFFFFFF : 0x44FFFFFF;
+            backgroundColor = androidx.core.graphics.ColorUtils.setAlphaComponent(_blendedMid, Math.min(android.graphics.Color.alpha(backgroundColor), 162));
+            strokeColorTop = _tgDark ? 0x5EFFFFFF : 0xB8FFFFFF;
+            strokeColorBottom = _tgDark ? 0x24FFFFFF : 0x4CFFFFFF;
         } else {
-            int _blendedLow = androidx.core.graphics.ColorUtils.blendARGB(backgroundColor, _tgAccent, 0.07f);
-            backgroundColor = androidx.core.graphics.ColorUtils.setAlphaComponent(_blendedLow, Math.min(android.graphics.Color.alpha(backgroundColor), 226));
-            strokeColorTop = _tgDark ? 0x42FFFFFF : 0x78FFFFFF;
-            strokeColorBottom = _tgDark ? 0x1AFFFFFF : 0x36FFFFFF;
+            int _blendedLow = _tgDark
+                    ? androidx.core.graphics.ColorUtils.blendARGB(backgroundColor, 0xFF090D16, 0.76f)
+                    : androidx.core.graphics.ColorUtils.blendARGB(backgroundColor, _tgAccent, 0.07f);
+            backgroundColor = androidx.core.graphics.ColorUtils.setAlphaComponent(_blendedLow, Math.min(android.graphics.Color.alpha(backgroundColor), 178));
+            strokeColorTop = _tgDark ? 0x50FFFFFF : 0xA0FFFFFF;
+            strokeColorBottom = _tgDark ? 0x1EFFFFFF : 0x40FFFFFF;
         }
         // the outline and the shadow may follow the theme too (e.g. compact mode's glass)
         outlineShadowColor = colorProvider.getOutlineShadowColor();
@@ -766,7 +768,7 @@ public class BlurredBackgroundDrawable extends GlassDrawable implements Theme.Co
 
     private boolean isLiquidGlassEffectEnabled() {
         int _m = org.telegram.messenger.LiteMode.getTgProAnimMode();
-        if (_m == 2 && Build.VERSION.SDK_INT >= 33) {
+        if (_m >= 1 && Build.VERSION.SDK_INT >= 33) {
             return liquidGlassEffectAllowed;
         }
         return false;
@@ -775,13 +777,13 @@ public class BlurredBackgroundDrawable extends GlassDrawable implements Theme.Co
     private GlassSource pickSource() {
         int _m = org.telegram.messenger.LiteMode.getTgProAnimMode();
         if (_m == 0) {
-            return staticSource;
+            return frostedSource;
+        }
+        if (_m >= 1 && Build.VERSION.SDK_INT >= 33) {
+            return liquidGlassEffectAllowed ? glassSource : frostedSource;
         }
         if (_m == 1) {
             return frostedSource;
-        }
-        if (_m == 2 && Build.VERSION.SDK_INT >= 33) {
-            return liquidGlassEffectAllowed ? glassSource : frostedSource;
         }
         if (!getGlassSettings().isBlurEnabled) {
             return staticSource;
@@ -1324,7 +1326,7 @@ public class BlurredBackgroundDrawable extends GlassDrawable implements Theme.Co
                     thickness,
                     boundProps.liquidIntensity,
                     boundProps.liquidIndex,
-                    (org.telegram.messenger.LiteMode.getTgProAnimMode() == 2 ? androidx.core.graphics.ColorUtils.setAlphaComponent(androidx.core.graphics.ColorUtils.blendARGB(backgroundColor, org.telegram.ui.ActionBar.Theme.getColor(org.telegram.ui.ActionBar.Theme.key_chats_actionBackground), 0.14f), Math.min(android.graphics.Color.alpha(backgroundColor), 120)) : backgroundColor),
+                    (org.telegram.messenger.LiteMode.getTgProAnimMode() >= 1 ? androidx.core.graphics.ColorUtils.setAlphaComponent(androidx.core.graphics.ColorUtils.blendARGB(backgroundColor, org.telegram.ui.ActionBar.Theme.getColor(org.telegram.ui.ActionBar.Theme.key_chats_actionBackground), 0.14f), Math.min(android.graphics.Color.alpha(backgroundColor), 120)) : backgroundColor),
                     originX - sL, originY - sT,
                     downsample
                 );

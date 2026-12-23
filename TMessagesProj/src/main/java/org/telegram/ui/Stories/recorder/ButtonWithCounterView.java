@@ -210,14 +210,17 @@ public class ButtonWithCounterView extends FrameLayout implements Loadable, Them
         }
         int tgpro_btn_glass = org.telegram.messenger.LiteMode.getTgProAnimMode();
         if (filled && tgpro_btn_glass >= 0) {
-            backgroundColor = androidx.core.graphics.ColorUtils.setAlphaComponent(backgroundColor, tgpro_btn_glass == 2 ? 174 : 210);
+            if (org.telegram.ui.ActionBar.Theme.isCurrentThemeDark()) {
+                backgroundColor = androidx.core.graphics.ColorUtils.blendARGB(backgroundColor, 0xFF0A101C, 0.52f);
+            }
+            backgroundColor = androidx.core.graphics.ColorUtils.setAlphaComponent(backgroundColor, tgpro_btn_glass == 2 ? 182 : (tgpro_btn_glass == 1 ? 196 : 210));
             if (android.os.Build.VERSION.SDK_INT >= 23) {
                 android.graphics.drawable.GradientDrawable _bcGlass = new android.graphics.drawable.GradientDrawable(
                         android.graphics.drawable.GradientDrawable.Orientation.TOP_BOTTOM,
-                        tgpro_btn_glass == 2 ? new int[]{0x24FFFFFF, 0x04FFFFFF, 0x10FFFFFF} : new int[]{0x2CE8F4FF, 0x04FFFFFF, 0x14E0F0FF}
+                        tgpro_btn_glass == 2 ? new int[]{0x38FFFFFF, 0x08FFFFFF, 0x1AFFFFFF} : (tgpro_btn_glass == 1 ? new int[]{0x2EFFFFFF, 0x06FFFFFF, 0x14FFFFFF} : new int[]{0x22FFFFFF, 0x04FFFFFF, 0x0EFFFFFF})
                 );
                 _bcGlass.setCornerRadius(org.telegram.messenger.AndroidUtilities.dp(12));
-                _bcGlass.setStroke(org.telegram.messenger.AndroidUtilities.dp(tgpro_btn_glass == 2 ? 0.85f : 0.75f), tgpro_btn_glass == 2 ? 0x52FFFFFF : 0x54E8F4FF);
+                _bcGlass.setStroke(Math.max(1, org.telegram.messenger.AndroidUtilities.dp(tgpro_btn_glass == 2 ? 0.75f : 0.65f)), tgpro_btn_glass == 2 ? 0x6CFFFFFF : (tgpro_btn_glass == 1 ? 0x58FFFFFF : 0x44FFFFFF));
                 setForeground(_bcGlass);
             }
         }
