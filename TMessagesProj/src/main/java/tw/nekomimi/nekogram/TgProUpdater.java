@@ -141,9 +141,8 @@ public class TgProUpdater {
         builder.setPositiveButton("Update Now", (dialog, which) -> startDownload(activity, apkUrl, fileName));
         
         
-        builder.setCancelable(false);
-            android.app.Dialog _d = builder.show();
-            if (_d != null) { _d.setCanceledOnTouchOutside(false); }
+                    android.app.Dialog _d = builder.show();
+            if (_d != null) { _d.setCancelable(false); _d.setCanceledOnTouchOutside(false); }
     }
 
     private static void startDownload(Activity activity, String apkUrl, String fileName) {
