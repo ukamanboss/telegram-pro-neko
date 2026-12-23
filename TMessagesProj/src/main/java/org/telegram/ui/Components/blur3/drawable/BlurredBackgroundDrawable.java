@@ -333,11 +333,11 @@ public class BlurredBackgroundDrawable extends GlassDrawable implements Theme.Co
         int _tgAccent = org.telegram.ui.ActionBar.Theme.getColor(org.telegram.ui.ActionBar.Theme.key_chats_actionBackground);
         if (tgProMode_colors == 2) {
             if (_tgDark) {
-                int _obs = androidx.core.graphics.ColorUtils.blendARGB(backgroundColor, 0xFF05070B, 0.78f);
-                backgroundColor = androidx.core.graphics.ColorUtils.setAlphaComponent(_obs, Math.min(android.graphics.Color.alpha(backgroundColor), 112));
+                int _obs = androidx.core.graphics.ColorUtils.blendARGB(backgroundColor, 0xFF040609, 0.84f);
+                backgroundColor = androidx.core.graphics.ColorUtils.setAlphaComponent(_obs, Math.min(android.graphics.Color.alpha(backgroundColor), 102));
             }
-            strokeColorTop = _tgDark ? 0x6EFFFFFF : 0xC8FFFFFF;
-            strokeColorBottom = _tgDark ? 0x2CFFFFFF : 0x58FFFFFF;
+            strokeColorTop = _tgDark ? 0x7AFFFFFF : 0xD0FFFFFF;
+            strokeColorBottom = _tgDark ? 0x32FFFFFF : 0x60FFFFFF;
         } else if (tgProMode_colors == 1) {
             int _blendedMid = _tgDark
                     ? androidx.core.graphics.ColorUtils.blendARGB(backgroundColor, 0xFF0A0D12, 0.55f)

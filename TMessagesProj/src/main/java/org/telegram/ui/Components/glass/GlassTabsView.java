@@ -70,7 +70,7 @@ public class GlassTabsView extends FrameLayout {
 
     private void checkBounds() {
         int _tm = org.telegram.messenger.LiteMode.getTgProAnimMode();
-        int i = dp((_tm == 2 ? 12.5f : (_tm == 1 ? 8.5f : 5.5f)) * lensVisibility);
+        int i = dp((_tm == 2 ? 14.5f : (_tm == 1 ? 9.5f : 5.5f)) * lensVisibility);
         lensBoundsForeground.set(lensBounds);
         lensBoundsForeground.inset(-i, -i);
     }
@@ -98,8 +98,8 @@ public class GlassTabsView extends FrameLayout {
             if (tgProDomeGrad == null || tgProLastAccent != _accent) {
                 tgProLastAccent = _accent;
                 int _topGlow = androidx.core.graphics.ColorUtils.setAlphaComponent(
-                        androidx.core.graphics.ColorUtils.blendARGB(_accent, 0xFFFFFFFF, 0.45f), 74);
-                int _midGlow = androidx.core.graphics.ColorUtils.setAlphaComponent(_accent, 42);
+                        androidx.core.graphics.ColorUtils.blendARGB(_accent, 0xFF7DD3FC, 0.50f), 96);
+                int _midGlow = androidx.core.graphics.ColorUtils.setAlphaComponent(androidx.core.graphics.ColorUtils.blendARGB(_accent, 0xFF38BDF8, 0.35f), 54);
                 int _botGlow = androidx.core.graphics.ColorUtils.setAlphaComponent(_accent, 18);
                 tgProDomeGrad = new android.graphics.LinearGradient(
                         0f, 0f, 0f, 1f,
@@ -110,7 +110,7 @@ public class GlassTabsView extends FrameLayout {
                 tgProDomeGlowPaint.setShader(tgProDomeGrad);
             }
             float _vis = Math.max(0.45f, lensVisibility);
-            float _sw = org.telegram.messenger.AndroidUtilities.dpf2(_gm == 2 ? (1.0f + 0.35f * lensVisibility) : 0.9f);
+            float _sw = org.telegram.messenger.AndroidUtilities.dpf2(_gm == 2 ? (1.15f + 0.45f * lensVisibility) : 0.95f);
             tgProDomeRect.set(
                     lensBoundsForeground.left + _sw * 0.5f,
                     lensBoundsForeground.top + _sw * 0.5f,
@@ -129,7 +129,7 @@ public class GlassTabsView extends FrameLayout {
                     ? androidx.core.graphics.ColorUtils.blendARGB(0xFFFFFFFF, _accent, 0.25f)
                     : androidx.core.graphics.ColorUtils.blendARGB(0xFF000000, _accent, 0.35f);
             tgProDomeRimPaint.setColor(androidx.core.graphics.ColorUtils.setAlphaComponent(
-                    _rimColor, Math.round((_gm == 2 ? 155 : 110) * _vis)));
+                    _rimColor, Math.round((_gm == 2 ? 185 : 125) * _vis)));
             canvas.drawRoundRect(tgProDomeRect, _rad, _rad, tgProDomeRimPaint);
         }
         super.dispatchDraw(canvas);
