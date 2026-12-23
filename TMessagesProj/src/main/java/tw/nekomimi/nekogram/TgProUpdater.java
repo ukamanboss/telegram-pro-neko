@@ -139,8 +139,8 @@ public class TgProUpdater {
         builder.setTitle(title);
         builder.setMessage("Current Build: #" + BUILD_NUMBER + "\n\n" + notes);
         builder.setPositiveButton("Update Now", (dialog, which) -> startDownload(activity, apkUrl, fileName));
-        } catch (Throwable ignore) {}
-        });
+        
+        
         builder.setCancelable(false);
             android.app.Dialog _d = builder.show();
             if (_d != null) { _d.setCanceledOnTouchOutside(false); }
