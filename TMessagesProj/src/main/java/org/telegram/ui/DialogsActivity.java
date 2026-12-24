@@ -8716,6 +8716,15 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
 
         final BaseFragment[] previewActivity = new BaseFragment[1];
         previewMenu[0] = new ActionBarPopupWindow.ActionBarPopupWindowLayout(getParentActivity(), R.drawable.popup_fixed_alert4, getResourceProvider(), flags);
+        if (iBlur3FactoryLiquidGlass != null) {
+            org.telegram.ui.Components.blur3.drawable.BlurredBackgroundDrawable _pmBlur = iBlur3FactoryLiquidGlass.create(
+                    previewMenu[0],
+                    new org.telegram.ui.Components.blur3.drawable.color.BlurredBackgroundColorProviderThemed(getResourceProvider(), org.telegram.ui.ActionBar.Theme.key_actionBarDefaultSubmenuBackground)
+            );
+            _pmBlur.setPadding(dp(8));
+            _pmBlur.setRadius(dp(12));
+            previewMenu[0].setBackgroundDrawable(_pmBlur);
+        }
 
         if (hasFolders) {
             foldersMenu[0] = previewMenu[0].addViewToSwipeBack(foldersMenuView);

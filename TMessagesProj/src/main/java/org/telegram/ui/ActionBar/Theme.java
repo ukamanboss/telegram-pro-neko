@@ -8863,6 +8863,8 @@ public class Theme {
                 return _bgStyle == 1 ? 0xFF0A0E16 : (_bgStyle == 2 ? 0xFF0E1526 : 0xFF141B28);
             } else if (key == key_actionBarDefaultSubmenuBackground) {
                 return _bgStyle == 1 ? 0xFF090D16 : (_bgStyle == 2 ? 0xFF0E1526 : 0xFF141B28);
+            } else if (key == key_actionBarDefaultSubmenuSeparator) {
+                return 0x3A000000;
             }
         }
         if (SharedConfig.compactMode) {
