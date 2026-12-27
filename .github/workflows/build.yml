@@ -1,14 +1,16 @@
 name: Build Telegram Pro (Nekogram)
 
 on:
+  pull_request:
   push:
-    branches: [ "**" ]
+    branches: [ "main" ]
     paths-ignore:
       - '**.md'
   workflow_dispatch:
+  workflow_call:
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   build:
@@ -89,16 +91,3 @@ jobs:
           path: TMessagesProj_App/build/outputs/apk/release/*arm64-v8a*.apk
           if-no-files-found: error
 
-      - name: Publish GitHub Release (Auto-Update)
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          APK_FILE=$(ls TMessagesProj_App/build/outputs/apk/release/*arm64*.apk | head -n 1)
-          VER_NAME=$(grep '^APP_VERSION_NAME=' gradle.properties | cut -d'=' -f2)
-          TAG="v${VER_NAME}-b${GITHUB_RUN_NUMBER}"
-          OUT_APK="TelegramPro-${TAG}-arm64.apk"
-          cp "$APK_FILE" "$OUT_APK"
-          gh release create "$TAG" "$OUT_APK" \
-            --title "Telegram Pro ${VER_NAME} (Build #${GITHUB_RUN_NUMBER})" \
-            --notes "HarmonyOS/HyperOS Liquid Glass UI, smooth scroll & motion engine, and direct OTA auto-updater." \
-            --latest
