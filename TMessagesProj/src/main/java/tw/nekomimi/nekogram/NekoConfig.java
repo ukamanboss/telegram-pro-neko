@@ -490,15 +490,6 @@ public class NekoConfig {
         if (preferences.contains("voiceEnhancements")) {
             object.addProperty("voiceEnhancements", preferences.getBoolean("voiceEnhancements", false));
         }
-        if (preferences.contains("cfAccountID")) {
-            object.addProperty("cfAccountID", preferences.getString("cfAccountID", ""));
-        }
-        if (preferences.contains("cfApiToken")) {
-            object.addProperty("cfApiToken", preferences.getString("cfApiToken", ""));
-        }
-        if (preferences.contains("externalTranslationProvider")) {
-            object.addProperty("externalTranslationProvider", preferences.getString("externalTranslationProvider", null));
-        }
         if (preferences.contains("translationProvider2")) {
             object.addProperty("translationProvider2", preferences.getString("translationProvider2", Translator.PROVIDER_GOOGLE));
         }
@@ -524,7 +515,6 @@ public class NekoConfig {
         var object = map.getAsJsonObject();
         preferences.unregisterOnSharedPreferenceChangeListener(listener);
         var editor = preferences.edit();
-        editor.clear();
         if (object.has("cameraInVideoMessages")) {
             editor.putInt("cameraInVideoMessages", object.get("cameraInVideoMessages").getAsInt());
         }
@@ -749,15 +739,6 @@ public class NekoConfig {
         }
         if (object.has("voiceEnhancements")) {
             editor.putBoolean("voiceEnhancements", object.get("voiceEnhancements").getAsBoolean());
-        }
-        if (object.has("cfAccountID")) {
-            editor.putString("cfAccountID", object.get("cfAccountID").getAsString());
-        }
-        if (object.has("cfApiToken")) {
-            editor.putString("cfApiToken", object.get("cfApiToken").getAsString());
-        }
-        if (object.has("externalTranslationProvider")) {
-            editor.putString("externalTranslationProvider", object.get("externalTranslationProvider").getAsString());
         }
         if (object.has("translationProvider2")) {
             editor.putString("translationProvider2", object.get("translationProvider2").getAsString());
