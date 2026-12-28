@@ -78,9 +78,14 @@ jobs:
 
       - name: Bump Telegram Pro Auto-Update Build Number
         run: |
-          sed -i "s/BUILD_NUMBER = [0-9]\+;/BUILD_NUMBER = ${GITHUB_RUN_NUMBER};/" TMessagesProj/src/main/java/tw/nekomimi/nekogram/TgProUpdater.java
-          sed -i "s/^APP_VERSION_CODE=.*/APP_VERSION_CODE=$((7421 + GITHUB_RUN_NUMBER))/" gradle.properties
-          echo "TGPRO_BUILD=${GITHUB_RUN_NUMBER}" >> $GITHUB_ENV
+          BUILD_NUMBER="${GITHUB_RUN_NUMBER}"
+          if [[ "${GITHUB_REF}" =~ -b([0-9]+)$ ]]; then
+            BUILD_NUMBER="${BASH_REMATCH[1]}"
+          fi
+          echo "Building Telegram Pro build #${BUILD_NUMBER}"
+          sed -i "s/BUILD_NUMBER = [0-9]\+;/BUILD_NUMBER = ${BUILD_NUMBER};/" TMessagesProj/src/main/java/tw/nekomimi/nekogram/TgProUpdater.java
+          sed -i "s/^APP_VERSION_CODE=.*/APP_VERSION_CODE=$((7421 + BUILD_NUMBER))/" gradle.properties
+          echo "TGPRO_BUILD=${BUILD_NUMBER}" >> $GITHUB_ENV
 
       - name: Build arm64-v8a Release APK
         run: ./gradlew :TMessagesProj_App:assembleRelease --no-daemon -x :TMessagesProj_App:uploadSentryProguardMappingsRelease -x :TMessagesProj_App:uploadSentryNativeSymbolsForRelease -x :TMessagesProj_App:sentryBundleSourcesRelease -x :TMessagesProj_App:uploadSentryProguardMappingsRelease -x :TMessagesProj_App:uploadSentryNativeSymbolsForRelease -x :TMessagesProj_App:sentryBundleSourcesRelease
