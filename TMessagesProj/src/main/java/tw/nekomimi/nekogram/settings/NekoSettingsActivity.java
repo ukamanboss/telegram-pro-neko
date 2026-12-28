@@ -1,6 +1,7 @@
 package tw.nekomimi.nekogram.settings;
 
 import android.content.Context;
+import android.graphics.drawable.GradientDrawable;
 import android.text.SpannableStringBuilder;
 import android.text.Spanned;
 import android.text.TextUtils;
@@ -81,6 +82,20 @@ public class NekoSettingsActivity extends BaseNekoSettingsActivity {
         }
         topView = new FrameLayout(context);
 
+        // A restrained Obsidian hero surface keeps the settings landing page visually distinct
+        // without changing Telegram's shared settings cells or their accessibility behavior.
+        var heroCard = new FrameLayout(context);
+        var heroBackground = new GradientDrawable(
+                GradientDrawable.Orientation.TL_BR,
+                new int[]{0xFF20283A, 0xFF101521, 0xFF090C13}
+        );
+        heroBackground.setCornerRadius(AndroidUtilities.dp(24));
+        heroBackground.setStroke(AndroidUtilities.dp(1), 0x45FFFFFF);
+        heroCard.setBackground(heroBackground);
+        topView.addView(heroCard, LayoutHelper.createFrame(
+                LayoutHelper.MATCH_PARENT, 188, Gravity.CENTER_HORIZONTAL | Gravity.TOP, 16, 8, 16, 0
+        ));
+
         var logoContainer = new FrameLayout(context);
         var logoView = new ImageView(context);
 
@@ -95,8 +110,8 @@ public class NekoSettingsActivity extends BaseNekoSettingsActivity {
             presentFragment(new ThemeActivity(ThemeActivity.THEME_TYPE_BASIC));
             AndroidUtilities.scrollToFragmentRow(getParentLayout(), "appIconSelectorRow");
         });
-        logoContainer.addView(logoView, LayoutHelper.createFrame(90, 90, Gravity.CENTER_HORIZONTAL | Gravity.TOP, 0, 15, 0, 0));
-        topView.addView(logoContainer, LayoutHelper.createFrame(120, 120, Gravity.CENTER_HORIZONTAL | Gravity.TOP, 0, 23 - 12, 0, 0));
+        logoContainer.addView(logoView, LayoutHelper.createFrame(68, 68, Gravity.CENTER_HORIZONTAL | Gravity.TOP, 0, 10, 0, 0));
+        heroCard.addView(logoContainer, LayoutHelper.createFrame(92, 88, Gravity.CENTER_HORIZONTAL | Gravity.TOP, 0, 3, 0, 0));
 
         var titleView = new TextView(context);
         titleView.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 22);
@@ -106,7 +121,7 @@ public class NekoSettingsActivity extends BaseNekoSettingsActivity {
         titleView.setEllipsize(TextUtils.TruncateAt.END);
         titleView.setText(LocaleController.getString(R.string.Nekogram));
         ThemeBind.textColor(titleView, Theme.key_windowBackgroundWhiteBlackText, resourcesProvider);
-        topView.addView(titleView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, Gravity.CENTER_HORIZONTAL | Gravity.TOP, 0, 138.333f - 12, 0, 0));
+        heroCard.addView(titleView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, Gravity.CENTER_HORIZONTAL | Gravity.TOP, 12, 91, 12, 0));
 
         var subtitleView = new TextView(context);
         subtitleView.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 13);
@@ -115,7 +130,17 @@ public class NekoSettingsActivity extends BaseNekoSettingsActivity {
         subtitleView.setEllipsize(TextUtils.TruncateAt.END);
         subtitleView.setText(String.format(Locale.US, "%s (%d)", BuildConfig.VERSION_NAME, BuildConfig.VERSION_CODE));
         ThemeBind.textColor(subtitleView, Theme.key_windowBackgroundWhiteGrayText, resourcesProvider);
-        topView.addView(subtitleView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, Gravity.CENTER_HORIZONTAL | Gravity.TOP, 0, 168 - 12, 0, 0));
+        heroCard.addView(subtitleView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, Gravity.CENTER_HORIZONTAL | Gravity.TOP, 12, 121, 12, 0));
+
+        var badgeView = new TextView(context);
+        badgeView.setText("TG PRO  •  PERSONALIZE YOUR EXPERIENCE");
+        badgeView.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 10);
+        badgeView.setTypeface(AndroidUtilities.bold());
+        badgeView.setGravity(Gravity.CENTER);
+        badgeView.setLetterSpacing(0.06f);
+        badgeView.setTextColor(0xFFB9C8E8);
+        heroCard.addView(badgeView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, 22,
+                Gravity.CENTER_HORIZONTAL | Gravity.TOP, 8, 151, 8, 0));
 
         var fragmentView = super.createView(context);
 
@@ -160,10 +185,13 @@ public class NekoSettingsActivity extends BaseNekoSettingsActivity {
             return;
         }
 
-        items.add(UItem.asCustomShadow(topView, 200 - 12));
+        items.add(UItem.asCustomShadow(topView, 204));
 
-        items.add(UItem.asButton(generalRow, R.drawable.msg_media, LocaleController.getString(R.string.General)).slug("general"));
-        items.add(UItem.asButton(appearanceRow, R.drawable.msg_theme, LocaleController.getString(R.string.ChangeChannelNameColor2)).slug("appearance"));
+        items.add(UItem.asHeader("PERSONALIZATION"));
+        items.add(UItem.asButtonSubtext(generalRow, R.drawable.msg_media,
+                LocaleController.getString(R.string.General), "Language, network and app behavior").slug("general"));
+        items.add(UItem.asButtonSubtext(appearanceRow, R.drawable.msg_theme,
+                LocaleController.getString(R.string.ChangeChannelNameColor2), "Themes, icons, tabs and visual effects").slug("appearance"));
         String[] _animModes = new String[]{"Low-End (Lite Glass)", "Mid-Range (Balanced Glass)", "High-End (Ultra Liquid Glass)"};
         int _curAnim = org.telegram.messenger.LiteMode.getTgProAnimMode();
         if (_curAnim < 0 || _curAnim > 2) _curAnim = 2;
@@ -172,19 +200,28 @@ public class NekoSettingsActivity extends BaseNekoSettingsActivity {
         int _curBg = org.telegram.messenger.MessagesController.getGlobalMainSettings().getInt("tgpro_bg_style", 1);
         if (_curBg < 0 || _curBg > 3) _curBg = 1;
         items.add(UItem.asButtonSubtext(bgStyleRow, R.drawable.msg_theme, "App Background Style", _bgStyles[_curBg]).slug("bg_style"));
-        items.add(UItem.asButtonSubtext(wallpaperRow, R.drawable.msg_photos, "Custom Chat Wallpaper", "Pick gallery photo or gradient").slug("chat_wallpaper"));
-        items.add(UItem.asButtonSubtext(tgProUpdateRow, R.drawable.msg_download, "Check for Updates", "Build #" + tw.nekomimi.nekogram.TgProUpdater.BUILD_NUMBER + " • Auto-fetch ON").slug("tgpro_update"));
-        items.add(UItem.asButton(chatRow, R.drawable.msg_discussion, LocaleController.getString(R.string.Chat)).slug("chat"));
+        items.add(UItem.asButtonSubtext(wallpaperRow, R.drawable.msg_photos,
+                "Custom Chat Wallpaper", "Choose a photo or gradient").slug("chat_wallpaper"));
+
+        items.add(UItem.asShadow(null));
+        items.add(UItem.asHeader("CHAT & SECURITY"));
+        items.add(UItem.asButtonSubtext(chatRow, R.drawable.msg_discussion,
+                LocaleController.getString(R.string.Chat), "Messages, gestures and media").slug("chat"));
         if (!PasscodeHelper.isSettingsHidden()) {
             items.add(UItem.asButton(passcodeRow, R.drawable.msg_secret, LocaleController.getString(R.string.PasscodeNeko)).slug("passcode"));
         }
-        items.add(UItem.asButton(experimentRow, R.drawable.msg_fave, LocaleController.getString(R.string.NotificationsOther)).slug("experiment"));
+        items.add(UItem.asButtonSubtext(experimentRow, R.drawable.msg_fave,
+                LocaleController.getString(R.string.NotificationsOther), "Optional and experimental controls").slug("experiment"));
         if (BuildConfig.DEBUG || AndroidUtilities.isAccessibilityTouchExplorationEnabled()) {
             items.add(UItem.asButton(accessibilityRow, LocaleController.getString(R.string.AccessibilitySettings)).slug("accessibility"));
         }
         items.add(UItem.asShadow(null));
 
-        items.add(UItem.asButtonSubtext(channelRow, R.drawable.msg_channel, "Developer", "UK AMAN BOSS (@ukamanbossofficial)").slug("channel"));
+        items.add(UItem.asHeader("UPDATES & COMMUNITY"));
+        items.add(UItem.asButtonSubtext(tgProUpdateRow, R.drawable.msg_download,
+                "Check for Updates", "Installed build #" + tw.nekomimi.nekogram.TgProUpdater.BUILD_NUMBER + " • Tap to check").slug("tgpro_update"));
+        items.add(UItem.asButtonSubtext(channelRow, R.drawable.msg_channel,
+                "Developer", "UK AMAN BOSS (@ukamanbossofficial)").slug("channel"));
         items.add(UItem.asShadow(null));
     }
 
